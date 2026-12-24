@@ -1,0 +1,882 @@
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>국회회의록 상세보기 팝업창</title>
+<link rel="shortcut icon" href="/assembly/images/view/favicon.ico" />
+<link rel="stylesheet" href="/assembly/css/common.css?20260114" />
+<link rel="stylesheet" href="/assembly/css/view/assembly.css?20260605" />
+
+<script src="/assembly/js/jquery.js"></script>
+<script src="/assembly/js/jquery-ui.min.js"></script>
+<script src="/assembly/js/view/assembly.js?20260428"></script>
+<script src="/assembly/js/kakao.min.js "></script>
+<script src="/assembly/js/assembly/sns.js?20250310"></script>
+</head>
+
+<body>
+<p id="skip-navigation"><a href=#container>본문바로가기</a></p>
+	<script>
+	function loadtiff(filename) {
+		var xhr = new XMLHttpRequest();
+	    xhr.open('GET', filename);
+	    xhr.responseType = 'arraybuffer';
+	    xhr.onload = function (e) {
+	      var buffer = xhr.response;
+	      var tiff = new Tiff({buffer: buffer});
+	      var canvas = tiff.toCanvas();
+	      var width = tiff.width();
+	      var height = tiff.height();
+	      if (canvas) {
+	        /* var $elem = $('<div><div><a href="' + filename + '">' +
+	                      filename +
+	                      ' (width: ' + width + ', height:' + height + ')' +
+	                      '</a></div></div>');
+	        $elem.append(canvas); */
+	        $('div#minutes').append(canvas);
+	      }
+	    };
+	    xhr.send();
+	}
+	</script>
+	<div class="wrapper">
+		<!-- header [S] -->
+		
+
+
+
+
+<div id="header">
+	<!-- top [S] -->
+	<div class="top">
+		<div class="util_wrap">
+			<div class="util">
+				
+				<div class="search">
+					<button type="button" class="btn_search">검색 열기</button>
+					<form id="minutes-form">
+						<fieldset>
+							<legend>검색</legend>
+							<label for="topkeyword" class="v_hidden">검색어를 입력해주세요</label>
+							<input type="text" name="sw" id="topkeyword" placeholder="검색어를 입력해 주세요." title="검색어를 입력해 주세요">
+							<div class="btn_wrap">
+								<button type="submit" class="btn_sch">검색</button>
+								<button type="button" class="btn_prev">이전 검색</button>
+								<button type="button" class="btn_next">다음 검색</button>
+							</div>
+						</fieldset>
+					</form>
+				</div>
+				
+				<ul>
+					<li><button type="button" class="btn_down" title="다운로드">다운로드</button>
+						<div class="list file">
+							<ul>
+								
+								<li><button type="button" class="hwp">한글파일 다운로드</button></li>
+								
+								
+								<li><button type="button" class="pdf">PDF파일 다운로드</button></li>
+								
+							</ul>
+						</div>
+					</li>
+					
+					<li><button type="button" class="btn_print" title="인쇄">인쇄</button>
+						<div class="list">
+							<ul>
+								<li><button type="button" class="btn_print_sel">선택인쇄</button></li>
+								<!-- <li><a href="javascript:void(0);" id="print-minutes" class="btn_print">전체인쇄</a></li> -->
+								<li><a href="/assembly/viewer/minutes/print.do?mnts_id=57881" onclick="window.open(this.href, 'printPage', 'width=1300,height=700,top=100,left=100,scrollbars=yes,resizable=no'); return false;" target="_blank" title="현재페이지를 인쇄합니다.(새창열림)">전체인쇄</a></li>
+							</ul>
+						</div>
+					</li>
+					<li>
+						<button type="button" class="btn_font" title="글자체 보기">글자체</button>
+						<div class="list">
+							<ul>
+								<li><button type="button" class="change-font gl" data-font="gulim">굴림체</button></li>
+								<li><button type="button" class="change-font du" data-font="dotum">돋움체</button></li>
+								<li><button type="button" class="change-font gs" data-font="gungsuh">궁서체</button></li>
+							</ul>
+							<button type="button" class="change-font btn_origin" data-font="default">글자체 초기화</button>
+						</div>
+					</li>
+					<li>
+						<button type="button" class="btn_size" title="글자크기 조절">글자크기</button>
+						<div class="list long">
+							<ul>
+								<li><button type="button" class="change-font-size" data-font-size="10">10pt</button></li>
+								<li><button type="button" class="change-font-size" data-font-size="11">11pt</button></li>
+								<li><button type="button" class="change-font-size" data-font-size="12">12pt</button></li>
+								<li><button type="button" class="change-font-size" data-font-size="13">13pt</button></li>
+								<li><button type="button" class="change-font-size" data-font-size="14">14pt</button></li>
+								<li><button type="button" class="change-font-size" data-font-size="15">15pt</button></li>
+								<li><button type="button" class="change-font-size" data-font-size="16">16pt</button></li>
+								<li><button type="button" class="change-font-size" data-font-size="17">17pt</button></li>
+								<li><button type="button" class="change-font-size" data-font-size="18">18pt</button></li>
+								<li><button type="button" class="change-font-size" data-font-size="19">19pt</button></li>
+								<li><button type="button" class="change-font-size" data-font-size="20">20pt</button></li>
+								<li><button type="button" class="change-font-size" data-font-size="21">21pt</button></li>
+								<li><button type="button" class="change-font-size" data-font-size="22">22pt</button></li>
+								<li><button type="button" class="change-font-size" data-font-size="23">23pt</button></li>
+								<li><button type="button" class="change-font-size" data-font-size="24">24pt</button></li>
+								<!-- 
+								<li><button type="button" class="change-font-size" data-font-size="25">25pt</button></li>
+								<li><button type="button" class="change-font-size" data-font-size="26">26pt</button></li>
+								<li><button type="button" class="change-font-size" data-font-size="27">27pt</button></li>
+								<li><button type="button" class="change-font-size" data-font-size="28">28pt</button></li>
+								<li><button type="button" class="change-font-size" data-font-size="29">29pt</button></li>
+								<li><button type="button" class="change-font-size" data-font-size="30">30pt</button></li>
+								 -->
+							</ul>
+							<button type="button" class="change-font-size btn_origin" data-font-size="default">글자크기 초기화</button>
+						</div>
+					</li>
+					<li>
+						<button type="button" class="btn_between" title="줄간격 조절">줄간격</button>
+						<div class="list long">
+							<ul>
+								<li><button type="button" class="change-line-height" data-line-height="100">100%</button></li>
+								<li><button type="button" class="change-line-height" data-line-height="110">110%</button></li>
+								<li><button type="button" class="change-line-height" data-line-height="120">120%</button></li>
+								<li><button type="button" class="change-line-height" data-line-height="130">130%</button></li>
+								<li><button type="button" class="change-line-height" data-line-height="140">140%</button></li>
+								<li><button type="button" class="change-line-height" data-line-height="150">150%</button></li>
+								<li><button type="button" class="change-line-height" data-line-height="160">160%</button></li>
+								<li><button type="button" class="change-line-height" data-line-height="170">170%</button></li>
+								<li><button type="button" class="change-line-height" data-line-height="180">180%</button></li>
+								<li><button type="button" class="change-line-height" data-line-height="190">190%</button></li>
+								<li><button type="button" class="change-line-height" data-line-height="200">200%</button></li>
+								<li><button type="button" class="change-line-height" data-line-height="210">210%</button></li>
+								<li><button type="button" class="change-line-height" data-line-height="220">220%</button></li>
+								<li><button type="button" class="change-line-height" data-line-height="230">230%</button></li>
+								<li><button type="button" class="change-line-height" data-line-height="240">240%</button></li>
+								<li><button type="button" class="change-line-height" data-line-height="250">250%</button></li>
+								<li><button type="button" class="change-line-height" data-line-height="260">260%</button></li>
+								<li><button type="button" class="change-line-height" data-line-height="270">270%</button></li>
+								<li><button type="button" class="change-line-height" data-line-height="280">280%</button></li>
+								<li><button type="button" class="change-line-height" data-line-height="290">290%</button></li>
+								<li><button type="button" class="change-line-height" data-line-height="300">300%</button></li>
+							</ul>
+							<button type="button" class="change-line-height btn_origin" data-line-height="default">줄간격 초기화</button>
+						</div>
+					</li>
+					
+					<li>						
+						<button type="button" class="btn_share" title="공유 보기">공유</button>
+						<div class="list sns_share">
+							<ul>
+								<li><button type="button" onclick="fn_sendSns('facebook','국회 스마트 회의록');" title="페이스북으로 공유하기(새창열림)" class="fb">페이스북로 공유하기</button></li>
+								<li><button type="button" onclick="fn_sendSns('twitter','국회 스마트 회의록');" title="트위터로 공유하기(새창열림)" class="tw">트위터로 공유하기</button></li>
+								<li><button type="button" onclick="fn_sendSns('naverblog','국회 스마트 회의록');" title="네이버 블로그로 공유하기 새창열림" class="bl">네이버 블로그로 공유하기</button></li>
+								<li><button type="button" onclick="fn_sendSns('kakaotalk','국회 스마트 회의록 ');" title="카카오톡으로 공유하기 새창열림" class="kkot">카카오톡으로 공유하기</button></li>
+								<li><button type="button" class="url" title="URL복사">URL</button></li>
+							</ul>
+						</div>
+					</li>
+				</ul>
+			</div>
+		</div>
+		<div class="logo">
+			<h1>
+				<a href="/assembly/" target="_blank" title="새창열림">
+					<span class="img"><img src="/assembly/images/view/ico_logo.png" alt="국회 마크" /></span>
+					<span class="txt">
+						<strong>국회회의록</strong>
+						<span>NATIONAL ASSEMBLY MINUTES </span>
+					</span>
+				</a>
+			</h1>
+		</div>
+		<button type="button" class="btn_menu">
+			<span class="skip">메뉴 보기</span> 
+			<span class="bar"></span> 
+			<span class="bar"></span> 
+			<span class="bar"></span>
+		</button>
+	</div>
+	<!-- //top [E] -->
+
+	<div class="tit">
+		<h2><strong>제22대국회 제439회 (정기회) 제5차 정무위원회(법안심사제2소위원회)</strong><span class="date">(2026.12.09.)</span></h2>
+	</div>
+	
+</div>
+		<!-- //header [E] -->
+		<!-- snb [S] -->
+		
+
+
+
+<div class="snb"> 
+	<div class="list_wrap"> 
+		
+			<div class="list list1" id="itemList">
+				<button type="button" class="tit btn_in" title="내용 보기">
+				
+				
+				
+				
+				
+				
+				
+				상정된 안건
+				</button>
+				<div class="txt">
+					<div class="list_tit">
+						상정된 안건<!-- 상정된 안건 -->
+						<button type="button" class="btn_fold">내용 접기</button>
+					</div>
+					<div class="con">
+						<ul class="list_angun">
+							
+								<li><a href="#" class="move" data-target="#item1">1. 국립묘지의 설치 및 운영에 관한 법률 일부개정법률안(정부 제출)(의안번호 2206688)</a></li>	
+							
+								<li><a href="#" class="move" data-target="#item2">2. 제대군인지원에 관한 법률 일부개정법률안(김재섭 의원 대표발의)(의안번호 2222366)</a></li>	
+							
+								<li><a href="#" class="move" data-target="#item3">3. 제대군인지원에 관한 법률 일부개정법률안(김용만 의원 대표발의)(의안번호 2222401)</a></li>	
+							
+								<li><a href="#" class="move" data-target="#item4">4. 제대군인지원에 관한 법률 일부개정법률안(박성훈 의원 대표발의)(의안번호 2222907)</a></li>	
+							
+								<li><a href="#" class="move" data-target="#item5">5. 제대군인지원에 관한 법률 일부개정법률안(김선교 의원 대표발의)(의안번호 2223126)</a></li>	
+							
+								<li><a href="#" class="move" data-target="#item6">6. 제대군인지원에 관한 법률 일부개정법률안(한민수 의원 대표발의)(의안번호 2223593)</a></li>	
+							
+						</ul>
+					</div>
+				</div>
+			</div>		
+			<div class="list list2">
+				<a href="#pop_angun" class="tit btn_pop" id="btn_item" title="연관된 회의록을 볼 수 있습니다">안건정보</a>
+			</div>
+		
+		
+		
+		<div class="list list5" id="speakerList">
+			<button type="button" class="tit btn_in" title="내용 보기">발언자</button>
+			<div class="txt">
+				<div class="list_tit">
+					발언자
+					<button type="button" class="btn_fold">내용 접기</button>
+				</div>
+				<div class="con">
+					<div class="frm_sch_nm">
+						<form id="spk_search_form">
+							<fieldset>
+								<legend>의원검색</legend>
+								<div class="in_nm">
+									<label for="search_spk" class="v_hidden">발언자를 입력하세요</label>
+									<input type="text" id="search_spk" name="in_nm" list="attender" placeholder="발언자를 입력하세요" title="발언자를 입력하세요">
+									<button type="submit" id="search_spk_btn" class="btn_sch">검색</button>
+								</div>
+								<ul class="rd_spk chk_list">
+									<li><input type="radio" name="rd_con" id="rd_spk_strong" checked="checked" value="emp"><label for="rd_spk_strong">발언자 강조</label></li>
+									<li><input type="radio" name="rd_con" id="rd_spk_view" value="only"><label for="rd_spk_view">발언자만 보기</label></li>
+								</ul>
+							</fieldset>
+						</form>
+					</div>
+					<datalist id="attender">
+					
+						
+						
+							
+							
+								
+								
+							
+						
+						
+							
+							    
+								
+								
+								
+								
+								
+									
+										
+											
+										
+										
+									
+								
+								
+								
+							
+							<option value="서일준 소위원장 (경남 거제시)"> 
+							서일준 소위원장 (경남 거제시)
+						</option>
+					
+						
+						
+							
+							
+								
+								
+							
+						
+						
+							
+							    
+								
+								
+								
+								
+								
+									
+										
+											
+										
+										
+									
+								
+								
+								
+							
+							<option value="한창민 위원 (비례대표)"> 
+							한창민 위원 (비례대표)
+						</option>
+					
+						
+						
+							
+							
+								
+								
+							
+						
+						
+							
+							    
+								
+								
+								
+								
+								
+									
+										
+											
+										
+										
+									
+								
+								
+								
+							
+							<option value="김용만 위원 (경기 하남시을)"> 
+							김용만 위원 (경기 하남시을)
+						</option>
+					
+						
+						
+							
+							
+								
+								
+							
+						
+						
+							
+							    
+								
+								
+								
+								
+								
+									
+										
+											
+										
+										
+									
+								
+								
+								
+							
+							<option value="박상혁 위원 (경기 김포시을)"> 
+							박상혁 위원 (경기 김포시을)
+						</option>
+					
+						
+						
+							
+							
+								
+								
+							
+						
+						
+							
+							    
+								
+								
+								
+								
+								
+									
+										
+											
+										
+										
+									
+								
+								
+								
+							
+							<option value="박대출 위원 (경남 진주시갑)"> 
+							박대출 위원 (경남 진주시갑)
+						</option>
+					
+						
+						
+							
+							
+								
+								
+							
+						
+						
+							
+							    
+								
+								
+								
+								
+								
+									
+										
+											
+										
+										
+									
+								
+								
+								
+							
+							<option value="한민수 위원 (서울 강북구을)"> 
+							한민수 위원 (서울 강북구을)
+						</option>
+					
+					
+						<option value="류승우 전문위원">류승우 전문위원</option>
+					
+						<option value="강윤진 국가보훈부차관">강윤진 국가보훈부차관</option>
+					
+					</datalist>
+					<ul class="list_member">
+					  
+		              
+						<li>
+							<button type="button" class="tit_s" title="내용 닫기">의원(6명)</button>
+							<ul class="list_name" tabindex="0">
+								
+									<li>
+										<input class="speakerMem" type="checkbox" id="spk_mem_all" value="all"> 
+										<label for="spk_mem_all">
+											전체
+										</label>
+									</li>
+								
+								
+									
+									
+										
+										
+											
+											
+										
+									
+									
+									
+									
+										
+										
+										
+										
+										
+											
+												
+													
+												
+												
+											
+										
+										
+										
+									
+									<li>
+										<div class="list">
+											<input class="speakerMem" type="checkbox" id="spk_mem0" data-mem_id="6715" data-name="서일준" data-pos="소위원장"> 
+											<label for="spk_mem0">												
+												<span class="name">서일준</span>
+												<span class="position">소위원장</span>
+												<span class="area">(경남 거제시)</span>
+											</label>
+										</div>
+									</li>
+								
+									
+									
+										
+										
+											
+											
+										
+									
+									
+									
+									
+										
+										
+										
+										
+										
+											
+												
+													
+												
+												
+											
+										
+										
+										
+									
+									<li>
+										<div class="list">
+											<input class="speakerMem" type="checkbox" id="spk_mem1" data-mem_id="6575" data-name="한창민" data-pos="위원"> 
+											<label for="spk_mem1">												
+												<span class="name">한창민</span>
+												<span class="position">위원</span>
+												<span class="area">(비례대표)</span>
+											</label>
+										</div>
+									</li>
+								
+									
+									
+										
+										
+											
+											
+										
+									
+									
+									
+									
+										
+										
+										
+										
+										
+											
+												
+													
+												
+												
+											
+										
+										
+										
+									
+									<li>
+										<div class="list">
+											<input class="speakerMem" type="checkbox" id="spk_mem2" data-mem_id="6824" data-name="김용만" data-pos="위원"> 
+											<label for="spk_mem2">												
+												<span class="name">김용만</span>
+												<span class="position">위원</span>
+												<span class="area">(경기 하남시을)</span>
+											</label>
+										</div>
+									</li>
+								
+									
+									
+										
+										
+											
+											
+										
+									
+									
+									
+									
+										
+										
+										
+										
+										
+											
+												
+													
+												
+												
+											
+										
+										
+										
+									
+									<li>
+										<div class="list">
+											<input class="speakerMem" type="checkbox" id="spk_mem3" data-mem_id="6678" data-name="박상혁" data-pos="위원"> 
+											<label for="spk_mem3">												
+												<span class="name">박상혁</span>
+												<span class="position">위원</span>
+												<span class="area">(경기 김포시을)</span>
+											</label>
+										</div>
+									</li>
+								
+									
+									
+										
+										
+											
+											
+										
+									
+									
+									
+									
+										
+										
+										
+										
+										
+											
+												
+													
+												
+												
+											
+										
+										
+										
+									
+									<li>
+										<div class="list">
+											<input class="speakerMem" type="checkbox" id="spk_mem4" data-mem_id="6671" data-name="박대출" data-pos="위원"> 
+											<label for="spk_mem4">												
+												<span class="name">박대출</span>
+												<span class="position">위원</span>
+												<span class="area">(경남 진주시갑)</span>
+											</label>
+										</div>
+									</li>
+								
+									
+									
+										
+										
+											
+											
+										
+									
+									
+									
+									
+										
+										
+										
+										
+										
+											
+												
+													
+												
+												
+											
+										
+										
+										
+									
+									<li>
+										<div class="list">
+											<input class="speakerMem" type="checkbox" id="spk_mem5" data-mem_id="6768" data-name="한민수" data-pos="위원"> 
+											<label for="spk_mem5">												
+												<span class="name">한민수</span>
+												<span class="position">위원</span>
+												<span class="area">(서울 강북구을)</span>
+											</label>
+										</div>
+									</li>
+												
+							</ul>
+						</li>
+						
+						<li class="fold">
+						  
+						    
+						    
+						      <button type="button" class="tit_s" title="내용 보기">의원 외(2명)</button>
+						    
+						    
+						  
+							<ul class="list_name" tabindex="0">
+								
+								<li>
+									<input class="speakerAtd" type="checkbox" id="spk_attend_all" value="all"> 
+									<label for="spk_attend_all">
+										전체
+									</label>
+								</li>
+								
+								
+									<li>
+										<div class="list etc">
+											<input class="speakerAtd" type="checkbox" id="spk_attend0"  data-mem_id="0" data-name="류승우" data-pos="전문위원"> 
+											<label for="spk_attend0">
+												<span class="name">류승우</span>
+												<span class="position">전문위원</span>
+											</label>
+										</div>
+									</li>
+								
+									<li>
+										<div class="list etc">
+											<input class="speakerAtd" type="checkbox" id="spk_attend1"  data-mem_id="0" data-name="강윤진" data-pos="국가보훈부차관"> 
+											<label for="spk_attend1">
+												<span class="name">강윤진</span>
+												<span class="position">국가보훈부차관</span>
+											</label>
+										</div>
+									</li>
+								
+							</ul>
+						</li>
+					</ul>
+					<a href="#pop_speak" id="btn_speak" class="btn_pop btn_down_nm">선택 발언자 발언 다운로드</a>
+				</div>
+			</div>
+		</div>
+		<div class="list list6">
+			<a href="?id=57881&type=summary" class="tit">회의정보</a>
+		</div>
+		<div class="list list7">
+			<a href="/assembly/viewer/minutes/term.do"  onclick="window.open(this.href, '_blank', 'width=700, height=700'); return false;" title="새창열림" class="tit">국회용어사전</a>
+		</div>
+	</div>
+</div>
+
+		<!-- // snb [E]-->
+
+		<!-- container [S]-->
+		<div class="container" id="container">
+			
+			<!-- content [S]-->
+			<div class="content">
+				<!-- minutes [S]-->
+				
+
+
+
+<div id="minutes" class="">
+	
+		<div class="bg_tmp"><img src="/assembly/images/view/bg_temp.png" alt="임시회의록"></div>
+	
+	
+		
+			<div class="bg_tmp"><img src="/assembly/images/view/bg_temp.png" alt="임시회의록"></div><div class="minutes_header"><div class="tit_wrap"><p class="turn">제439회 국회<br/>(정기회)</p><div class="tit_in"><div class="tit"><h1>정무위원회회의록</h1><p class="tit_sm">(법안심사제2소위원회)</p></div><p class="tmp">(임시회의록)</p></div><p class="num">제5호</p></div><p class="author">국회사무처</p><div class="place"><ul><li><div class="sbj lts2">일시</div><p class="con">2026년 12월 9일(수)</p></li><li><div class="sbj lts2">장소</div><p class="con">정무위원회회의실</p></li><li><div class="sbj lts4">의사일정</div><ul class="list_num"><li><span class="num">1.</span> 국립묘지의 설치 및 운영에 관한 법률 일부개정법률안(정부 제출)(의안번호 2206688)</li><li><span class="num">2.</span> 제대군인지원에 관한 법률 일부개정법률안(김재섭 의원 대표발의)(의안번호 2222366)</li><li><span class="num">3.</span> 제대군인지원에 관한 법률 일부개정법률안(김용만 의원 대표발의)(의안번호 2222401)</li><li><span class="num">4.</span> 제대군인지원에 관한 법률 일부개정법률안(박성훈 의원 대표발의)(의안번호 2222907)</li><li><span class="num">5.</span> 제대군인지원에 관한 법률 일부개정법률안(김선교 의원 대표발의)(의안번호 2223126)</li><li><span class="num">6.</span> 제대군인지원에 관한 법률 일부개정법률안(한민수 의원 대표발의)(의안번호 2223593)</li></ul></li><li><div class="sbj">상정된 안건</div><ul class="list_num"><li id="head_item1"><a href="#" class="move" data-target="#item1"><span class="num">1.</span> 국립묘지의 설치 및 운영에 관한 법률 일부개정법률안(정부 제출)(의안번호 2206688)</a></li><li id="head_item2"><a href="#" class="move" data-target="#item2"><span class="num">2.</span> 제대군인지원에 관한 법률 일부개정법률안(김재섭 의원 대표발의)(의안번호 2222366)</a></li><li id="head_item3"><a href="#" class="move" data-target="#item3"><span class="num">3.</span> 제대군인지원에 관한 법률 일부개정법률안(김용만 의원 대표발의)(의안번호 2222401)</a></li><li id="head_item4"><a href="#" class="move" data-target="#item4"><span class="num">4.</span> 제대군인지원에 관한 법률 일부개정법률안(박성훈 의원 대표발의)(의안번호 2222907)</a></li><li id="head_item5"><a href="#" class="move" data-target="#item5"><span class="num">5.</span> 제대군인지원에 관한 법률 일부개정법률안(김선교 의원 대표발의)(의안번호 2223126)</a></li><li id="head_item6"><a href="#" class="move" data-target="#item6"><span class="num">6.</span> 제대군인지원에 관한 법률 일부개정법률안(한민수 의원 대표발의)(의안번호 2223593)</a></li></ul></ul></div></div><div class="minutes_body"><p class="tit_sm taR">(10시02분 개의)</p><br/><div id="spk_2" class="item0 speaker spk_mem" data-mem_id="6715" data-name="서일준" data-pos="소위원장"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_2"><label for="spk_cnt_chk_2">소위원장 서일준 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/SEOILJUN" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/fcbf1b4b1aa24151a28e85b4d190291c.jpg" alt="서일준"></span><span class="txt"><span class="position">소위원장</span><strong class="name">서일준</strong><span class="area">(경남 거제시)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub2-1">&nbsp;의석을 정돈해 주시기 바랍니다.</span><br/><span class="spk_sub" id="spk_sub2-2">&nbsp;성원이 되었으므로 제439회 국회(정기회) 정무위원회 제5차 법안심사제2소위원회를 개회하겠습니다.</span><br/><span class="spk_sub" id="spk_sub2-3">&nbsp;오늘은 국가보훈부 소관 법률안을 심사할 예정입니다.</span><br/><span class="spk_sub" id="spk_sub2-4">&nbsp;오늘 심사를 위하여 강윤진 국가보훈부차관과 관계 공무원들이 출석하였습니다. 배석하신 분들께서 답변을 하는 경우에는 회의록 작성을 위하여 소속과 직위, 성명을 먼저 밝히고 말씀해 주시기 바랍니다.</span><br/><span class="spk_sub" id="spk_sub2-5">&nbsp;원활한 회의 진행을 위해 소위원회 언론 취재는 여기까지만 허용하고자 합니다. 언론인 여러분들께서는 협조해 주시기 바랍니다.</span><br/><span class="spk_sub" id="spk_sub2-6">&nbsp;감사합니다.</span><br/></div></div></div><div id="spk_3" class="item0 speaker spk_mem" data-mem_id="6575" data-name="한창민" data-pos="위원"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_3"><label for="spk_cnt_chk_3">한창민 위원 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/HANCHANGMIN" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/7d13fce5339741b6a51b3dfddb37e866.png" alt="한창민"></span><span class="txt"><strong class="name">한창민</strong><span class="position">위원</span><span class="area">(비례대표)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub3-1">&nbsp;법안심사 전에 의사진행발언……</span><br/></div></div></div><div id="spk_4" class="item0 speaker spk_mem" data-mem_id="6715" data-name="서일준" data-pos="소위원장"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_4"><label for="spk_cnt_chk_4">소위원장 서일준 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/SEOILJUN" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/fcbf1b4b1aa24151a28e85b4d190291c.jpg" alt="서일준"></span><span class="txt"><span class="position">소위원장</span><strong class="name">서일준</strong><span class="area">(경남 거제시)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub4-1">&nbsp;예, 말씀하십시오.</span><br/></div></div></div><div id="spk_5" class="item0 speaker spk_mem" data-mem_id="6575" data-name="한창민" data-pos="위원"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_5"><label for="spk_cnt_chk_5">한창민 위원 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/HANCHANGMIN" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/7d13fce5339741b6a51b3dfddb37e866.png" alt="한창민"></span><span class="txt"><strong class="name">한창민</strong><span class="position">위원</span><span class="area">(비례대표)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub5-1">&nbsp;지난번에도 전체회의 때도 그렇고 요청을 했는데 저희가 온라인플랫폼법이나 배달수수료 상한제 관련한 법안 등등 실제로 중소상공인들이 어려움을 겪고 있는 문제를 풀기 위해서 그런 관련 논의를 빠르게 진행했으면 했는데 이번에도 법안소위에서 정기국회 마지막인데도 불구하고 아예 안건으로 올라오지 않았습니다.</span><br/><span class="spk_sub" id="spk_sub5-2">&nbsp;이견이 있을 수도 있고 거기에 대한 대안을 마련하는 데 다양한 의견들이 있을 수도 있지만 사실 제출된 법안들 심사 자체를 하지 않고 있다는 것은 이 법안에 대한 통과를 기대하고 있거나 아니면 이 어려움을 국회에서 해결하기를 바라는 중소상공인들한테 정말 저희들이 책임지지 못하는 일을 하고 있는 거라고 생각합니다.</span><br/><span class="spk_sub" id="spk_sub5-3">&nbsp;그래서 오늘 위원장님 그리고 여당 간사님한테 다시 한번 강하게 요청을 드립니다. 이번 정기국회에서 안타깝게 올라오지는 못했지만 임시회가 시작되면 가장 빠르게 이 법안들을 다뤄서 대안들을 마련하는 데 책임 있는 역할을 해 주십사 강력하게 요청을 드립니다.</span><br/></div></div></div><div id="spk_6" class="item0 speaker spk_mem" data-mem_id="6715" data-name="서일준" data-pos="소위원장"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_6"><label for="spk_cnt_chk_6">소위원장 서일준 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/SEOILJUN" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/fcbf1b4b1aa24151a28e85b4d190291c.jpg" alt="서일준"></span><span class="txt"><span class="position">소위원장</span><strong class="name">서일준</strong><span class="area">(경남 거제시)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub6-1">&nbsp;그러면 의사일정에 들어가겠습니다.</span><br/></div></div></div><div class="line_solid">&nbsp;</div><br/><p class="tit_sm angun pl10"><a id="item1" href="https://likms.assembly.go.kr/bill/billDetail.do?billId=ARC_D2T4R1G2S1X8G1K8F5S1H1D0U7I6H4" onclick="window.open(this.href,'viewer','width=1930,height=950,scrollbars=no'); return false;" title="새창열림" class="tit">1. 국립묘지의 설치 및 운영에 관한 법률 일부개정법률안(정부 제출)(의안번호 2206688)</a><a class="btn_move move" data-target="#head_item1" title="해당 안건으로 이동" >상정된 안건</a></p><p class="tit_sm taR">(10시04분)</p><br/><div id="spk_8" class="item1 speaker spk_mem" data-mem_id="6715" data-name="서일준" data-pos="소위원장"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_8"><label for="spk_cnt_chk_8">소위원장 서일준 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/SEOILJUN" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/fcbf1b4b1aa24151a28e85b4d190291c.jpg" alt="서일준"></span><span class="txt"><span class="position">소위원장</span><strong class="name">서일준</strong><span class="area">(경남 거제시)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub8-1">&nbsp;의사일정 제1항 국립묘지의 설치 및 운영에 관한 법률 일부개정법률안을 상정합니다.</span><br/><span class="spk_sub" id="spk_sub8-2">&nbsp;류승우 전문위원님 보고해 주시기 바랍니다.</span><br/></div></div></div><div id="spk_9" class="item1 speaker spk_mem" data-mem_id="0" data-name="류승우" data-pos="전문위원"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_9"><label for="spk_cnt_chk_9">전문위원 류승우 선택</label></div><div class="man"><span><span class="pic"><img src="/assembly/images/view/pic_member_none.jpg" alt="류승우"></span><span class="txt"><span class="position">전문위원</span><strong class="name">류승우</strong></span></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub9-1">&nbsp;전문위원입니다.</span><br/><span class="spk_sub" id="spk_sub9-2">&nbsp;국립묘지법 소위 심사자료 봐 주시기 바랍니다.</span><br/><span class="spk_sub" id="spk_sub9-3">&nbsp;1페이지입니다.</span><br/><span class="spk_sub" id="spk_sub9-4">&nbsp;동 개정안은 정부 발의 법안으로 지난 두 차례 소위에 상정된 바 있으나 구체적 심사는 하지 못했습니다.</span><br/><span class="spk_sub" id="spk_sub9-5">&nbsp;주요 내용은 국립묘지 안장 후 안장 자격 변경 시 국립묘지 간 이장을 허용하는 것과 기타 인용 조문 정비가 되겠습니다.</span><br/><span class="spk_sub" id="spk_sub9-6">&nbsp;2페이지입니다.</span><br/><span class="spk_sub" id="spk_sub9-7">&nbsp;개정안은 국립묘지 안장 대상자의 안장 자격이 국립묘지에 안장된 이후에 변경되어 유족이 이장을 요청하는 경우 그 시신이나 유골을 해당하는 국립묘지에 이장할 수 있도록 하려는 것으로 국립묘지에 최초 안장될 당시에 해당 국립묘지를 선택할 수 없었던 유족의 국립묘지 안장 선택권을 보장한다는 점에서 타당한 입법조치로 판단됩니다.</span><br/><span class="spk_sub" id="spk_sub9-8">&nbsp;다만 이미 합장된 배우자에 대한 이장 여부는 명확하게 규정하고 있지 않다는 문제점이 있습니다.</span><br/><span class="spk_sub" id="spk_sub9-9">&nbsp;3페이지입니다.</span><br/><span class="spk_sub" id="spk_sub9-10">&nbsp;다음으로 안장 비용과 관련하여 개정안 16조 2항 3호는 이장 시 이장 비용은 유족이 부담하도록 규정하고 있는데 현행법상 유족의 자발적 요청으로 이장하는 경우 유족이 부담하도록 규정하고 있다는 점에서 타당하다고 보았습니다.</span><br/><span class="spk_sub" id="spk_sub9-11">&nbsp;다만 국립묘지 간 이장의 경우 이장 비용 부담의 범위 및 국가 부담의 필요성 등을 검토할 필요가 있다고 보았습니다.</span><br/><span class="spk_sub" id="spk_sub9-12">&nbsp;4페이지입니다.</span><br/><span class="spk_sub" id="spk_sub9-13">&nbsp;개정안 11조는 지난 두 차례 개정 시 조문 이동으로 인한 인용 조문 수정 및 신설 조항 반영 누락을 정비하려는 것으로 특별한 문제점은 없다고 보았습니다.</span><br/><span class="spk_sub" id="spk_sub9-14">&nbsp;7페이지, 부칙입니다.</span><br/><span class="spk_sub" id="spk_sub9-15">&nbsp;공포일은 6개월로 규정하고 있는데 특별한 문제점이 없다고 보았고 부칙안 제2조 적용례 조항도 마찬가지로 특별한 문제점이 없다고 보았습니다.</span><br/><span class="spk_sub" id="spk_sub9-16">&nbsp;이상입니다.</span><br/></div></div></div><div id="spk_10" class="item1 speaker spk_mem" data-mem_id="6715" data-name="서일준" data-pos="소위원장"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_10"><label for="spk_cnt_chk_10">소위원장 서일준 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/SEOILJUN" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/fcbf1b4b1aa24151a28e85b4d190291c.jpg" alt="서일준"></span><span class="txt"><span class="position">소위원장</span><strong class="name">서일준</strong><span class="area">(경남 거제시)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub10-1">&nbsp;수고하셨습니다.</span><br/><span class="spk_sub" id="spk_sub10-2">&nbsp;다음은 정부 측 의견 말씀해 주시기 바랍니다.</span><br/></div></div></div><div id="spk_11" class="item1 speaker spk_mem" data-mem_id="0" data-name="강윤진" data-pos="국가보훈부차관"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_11"><label for="spk_cnt_chk_11">국가보훈부차관 강윤진 선택</label></div><div class="man"><span><span class="pic"><img src="/assembly/images/view/pic_member_none.jpg" alt="강윤진"></span><span class="txt"><span class="position">국가보훈부차관</span><strong class="name">강윤진</strong></span></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub11-1">&nbsp;전문위원님 의견에 동의드립니다.</span><br/></div></div></div><div id="spk_12" class="item1 speaker spk_mem" data-mem_id="6715" data-name="서일준" data-pos="소위원장"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_12"><label for="spk_cnt_chk_12">소위원장 서일준 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/SEOILJUN" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/fcbf1b4b1aa24151a28e85b4d190291c.jpg" alt="서일준"></span><span class="txt"><span class="position">소위원장</span><strong class="name">서일준</strong><span class="area">(경남 거제시)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub12-1">&nbsp;위원님들 의견 있으신 분 말씀해 주시지요.</span><br/></div></div></div><div id="spk_13" class="item1 speaker spk_mem" data-mem_id="6824" data-name="김용만" data-pos="위원"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_13"><label for="spk_cnt_chk_13">김용만 위원 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/KIMYONGMAN" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/06d58e54e7724b3a81f1a82eff0a40af.png" alt="김용만"></span><span class="txt"><strong class="name">김용만</strong><span class="position">위원</span><span class="area">(경기 하남시을)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub13-1">&nbsp;제가 몇 가지 질문드렸었지요, 회의 시작하기 전에. 파악이 되셨나요?</span><br/></div></div></div><div id="spk_14" class="item1 speaker spk_mem" data-mem_id="0" data-name="강윤진" data-pos="국가보훈부차관"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_14"><label for="spk_cnt_chk_14">국가보훈부차관 강윤진 선택</label></div><div class="man"><span><span class="pic"><img src="/assembly/images/view/pic_member_none.jpg" alt="강윤진"></span><span class="txt"><span class="position">국가보훈부차관</span><strong class="name">강윤진</strong></span></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub14-1">&nbsp;됐습니다. 지금 현재 안장 신청, 그러니까 자격이 바뀌어서 안장 신청을 하시는 분들은 연 한 8.3명, 8～9명 정도 되는데, 잔여 기수에 대해서는 호국원에 계시는 분들이 현충원 갈 자격을 얻는 건데요. 서울현충원 같은 경우는 잔여 기수가 1만 3000기 그리고 대전 같은 경우는 3만 9000기의 잔여 기수가 있습니다. 그래서 이분들이 참전유공자로 계시다가 전상군경이나 무공수훈자가 되시는 경우에 현충원으로 가는 자격이 될……</span><br/></div></div></div><div id="spk_15" class="item1 speaker spk_mem" data-mem_id="6824" data-name="김용만" data-pos="위원"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_15"><label for="spk_cnt_chk_15">김용만 위원 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/KIMYONGMAN" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/06d58e54e7724b3a81f1a82eff0a40af.png" alt="김용만"></span><span class="txt"><strong class="name">김용만</strong><span class="position">위원</span><span class="area">(경기 하남시을)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub15-1">&nbsp;차관님, 제가 파악한 건 봉안묘……</span><br/></div></div></div><div id="spk_16" class="item1 speaker spk_mem" data-mem_id="0" data-name="강윤진" data-pos="국가보훈부차관"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_16"><label for="spk_cnt_chk_16">국가보훈부차관 강윤진 선택</label></div><div class="man"><span><span class="pic"><img src="/assembly/images/view/pic_member_none.jpg" alt="강윤진"></span><span class="txt"><span class="position">국가보훈부차관</span><strong class="name">강윤진</strong></span></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub16-1">&nbsp;서울의 봉안당은 1만 3733기가 남아……</span><br/></div></div></div><div id="spk_17" class="item1 speaker spk_mem" data-mem_id="6824" data-name="김용만" data-pos="위원"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_17"><label for="spk_cnt_chk_17">김용만 위원 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/KIMYONGMAN" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/06d58e54e7724b3a81f1a82eff0a40af.png" alt="김용만"></span><span class="txt"><strong class="name">김용만</strong><span class="position">위원</span><span class="area">(경기 하남시을)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub17-1">&nbsp;그것도 있는 거예요. 봉안묘로 갈 분들과 봉안당으로 갈 분들은 어떻게 구분 지을 건데, 전부 봉안당으로만 보낸다는……</span><br/></div></div></div><div id="spk_18" class="item1 speaker spk_mem" data-mem_id="0" data-name="강윤진" data-pos="국가보훈부차관"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_18"><label for="spk_cnt_chk_18">국가보훈부차관 강윤진 선택</label></div><div class="man"><span><span class="pic"><img src="/assembly/images/view/pic_member_none.jpg" alt="강윤진"></span><span class="txt"><span class="position">국가보훈부차관</span><strong class="name">강윤진</strong></span></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub18-1">&nbsp;지금은 둘 다 만장이 됐기 때문에 봉안당으로만 가시는……</span><br/></div></div></div><div id="spk_19" class="item1 speaker spk_mem" data-mem_id="6824" data-name="김용만" data-pos="위원"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_19"><label for="spk_cnt_chk_19">김용만 위원 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/KIMYONGMAN" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/06d58e54e7724b3a81f1a82eff0a40af.png" alt="김용만"></span><span class="txt"><strong class="name">김용만</strong><span class="position">위원</span><span class="area">(경기 하남시을)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub19-1">&nbsp;오케이. 그러면 우리가 봉안묘로는 지금 부족분이 있기 때문에 제가 질문을 드리는 거지요. 그러니까 지금 얘기가 실제 발생하는 수요 전체 규모 수용할 수 있는 여지가 있는 건데 묘는 지금 부족하다 보니까 당으로만 간다 이 얘기인 거예요?</span><br/></div></div></div><div id="spk_20" class="item1 speaker spk_mem" data-mem_id="0" data-name="강윤진" data-pos="국가보훈부차관"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_20"><label for="spk_cnt_chk_20">국가보훈부차관 강윤진 선택</label></div><div class="man"><span><span class="pic"><img src="/assembly/images/view/pic_member_none.jpg" alt="강윤진"></span><span class="txt"><span class="position">국가보훈부차관</span><strong class="name">강윤진</strong></span></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub20-1">&nbsp;예.</span><br/></div></div></div><div id="spk_21" class="item1 speaker spk_mem" data-mem_id="6824" data-name="김용만" data-pos="위원"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_21"><label for="spk_cnt_chk_21">김용만 위원 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/KIMYONGMAN" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/06d58e54e7724b3a81f1a82eff0a40af.png" alt="김용만"></span><span class="txt"><strong class="name">김용만</strong><span class="position">위원</span><span class="area">(경기 하남시을)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub21-1">&nbsp;그리고 빨리 진행을 할게요.</span><br/><span class="spk_sub" id="spk_sub21-2">&nbsp;이장으로 발생하는 기존 빈자리, 지금 얘기를 들어 보니까 그 빈자리에는 새로운 분을 모실 수가 없다면서요.</span><br/></div></div></div><div id="spk_22" class="item1 speaker spk_mem" data-mem_id="0" data-name="강윤진" data-pos="국가보훈부차관"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_22"><label for="spk_cnt_chk_22">국가보훈부차관 강윤진 선택</label></div><div class="man"><span><span class="pic"><img src="/assembly/images/view/pic_member_none.jpg" alt="강윤진"></span><span class="txt"><span class="position">국가보훈부차관</span><strong class="name">강윤진</strong></span></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub22-1">&nbsp;맞습니다. 공실 그거는, 그 자리는 비워 놓고……</span><br/></div></div></div><div id="spk_23" class="item1 speaker spk_mem" data-mem_id="6824" data-name="김용만" data-pos="위원"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_23"><label for="spk_cnt_chk_23">김용만 위원 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/KIMYONGMAN" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/06d58e54e7724b3a81f1a82eff0a40af.png" alt="김용만"></span><span class="txt"><strong class="name">김용만</strong><span class="position">위원</span><span class="area">(경기 하남시을)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub23-1">&nbsp;그러면 어떻게 되는 거예요? 거기는 계속 우리가 아무도 못 모시는 그냥 빈자리로 둘 수밖에 없다는 거예요?</span><br/></div></div></div><div id="spk_24" class="item1 speaker spk_mem" data-mem_id="0" data-name="강윤진" data-pos="국가보훈부차관"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_24"><label for="spk_cnt_chk_24">국가보훈부차관 강윤진 선택</label></div><div class="man"><span><span class="pic"><img src="/assembly/images/view/pic_member_none.jpg" alt="강윤진"></span><span class="txt"><span class="position">국가보훈부차관</span><strong class="name">강윤진</strong></span></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub24-1">&nbsp;지금 현재 공실묘를 반영하더라도 안장 수요가 가능하고 보통 묘지……</span><br/></div></div></div><div id="spk_25" class="item1 speaker spk_mem" data-mem_id="6824" data-name="김용만" data-pos="위원"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_25"><label for="spk_cnt_chk_25">김용만 위원 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/KIMYONGMAN" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/06d58e54e7724b3a81f1a82eff0a40af.png" alt="김용만"></span><span class="txt"><strong class="name">김용만</strong><span class="position">위원</span><span class="area">(경기 하남시을)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub25-1">&nbsp;아니, 안장이 되는 곳 봉안당 쪽 말고 기존에 계셨던 곳에서 오시는 분들이니까 올 곳은 있는 거예요. 그런데 온 곳은 어떡하냐 이거지요.</span><br/></div></div></div><div id="spk_26" class="item1 speaker spk_mem" data-mem_id="0" data-name="강윤진" data-pos="국가보훈부차관"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_26"><label for="spk_cnt_chk_26">국가보훈부차관 강윤진 선택</label></div><div class="man"><span><span class="pic"><img src="/assembly/images/view/pic_member_none.jpg" alt="강윤진"></span><span class="txt"><span class="position">국가보훈부차관</span><strong class="name">강윤진</strong></span></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub26-1">&nbsp;지금도 비워 놓고 있습니다. 공실……</span><br/></div></div></div><div id="spk_27" class="item1 speaker spk_mem" data-mem_id="6824" data-name="김용만" data-pos="위원"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_27"><label for="spk_cnt_chk_27">김용만 위원 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/KIMYONGMAN" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/06d58e54e7724b3a81f1a82eff0a40af.png" alt="김용만"></span><span class="txt"><strong class="name">김용만</strong><span class="position">위원</span><span class="area">(경기 하남시을)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub27-1">&nbsp;그러니까 계속 비어 있을 거잖아요. 여기에 대해서도 그러면 안장이 이루어지고 난 다음에 그곳을 어떻게 쓸지에 대해서도 고민을 해야 되고.</span><br/><span class="spk_sub" id="spk_sub27-2">&nbsp;마지막, 지금 제가 알기로는 정부 이장 대상이 안장 대상자의 시신이나 유골만 되어 있어요. 그런데 거기 보면 합장된 배우자 유골들도 있잖아요. 이것 어떻게 할 거예요?</span><br/></div></div></div><div id="spk_28" class="item1 speaker spk_mem" data-mem_id="0" data-name="강윤진" data-pos="국가보훈부차관"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_28"><label for="spk_cnt_chk_28">국가보훈부차관 강윤진 선택</label></div><div class="man"><span><span class="pic"><img src="/assembly/images/view/pic_member_none.jpg" alt="강윤진"></span><span class="txt"><span class="position">국가보훈부차관</span><strong class="name">강윤진</strong></span></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub28-1">&nbsp;배우자에 대해서는 국립묘지법 제5조에 이미 배우자 규정이 있기 때문에 이건 수정하지 않아도 가능합니다.</span><br/></div></div></div><div id="spk_29" class="item1 speaker spk_mem" data-mem_id="6824" data-name="김용만" data-pos="위원"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_29"><label for="spk_cnt_chk_29">김용만 위원 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/KIMYONGMAN" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/06d58e54e7724b3a81f1a82eff0a40af.png" alt="김용만"></span><span class="txt"><strong class="name">김용만</strong><span class="position">위원</span><span class="area">(경기 하남시을)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub29-1">&nbsp;그러면 같이 모실 수 있다는 거예요?</span><br/></div></div></div><div id="spk_30" class="item1 speaker spk_mem" data-mem_id="0" data-name="강윤진" data-pos="국가보훈부차관"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_30"><label for="spk_cnt_chk_30">국가보훈부차관 강윤진 선택</label></div><div class="man"><span><span class="pic"><img src="/assembly/images/view/pic_member_none.jpg" alt="강윤진"></span><span class="txt"><span class="position">국가보훈부차관</span><strong class="name">강윤진</strong></span></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub30-1">&nbsp;예, 같이 모실 수 있습니다.</span><br/></div></div></div><div id="spk_31" class="item1 speaker spk_mem" data-mem_id="6824" data-name="김용만" data-pos="위원"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_31"><label for="spk_cnt_chk_31">김용만 위원 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/KIMYONGMAN" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/06d58e54e7724b3a81f1a82eff0a40af.png" alt="김용만"></span><span class="txt"><strong class="name">김용만</strong><span class="position">위원</span><span class="area">(경기 하남시을)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub31-1">&nbsp;알겠습니다. 그러면 봉안당으로 가는 거고 기존의 부지만 어떻게 대응할 건지 그것만 준비하면 된다는 거지요?</span><br/></div></div></div><div id="spk_32" class="item1 speaker spk_mem" data-mem_id="0" data-name="강윤진" data-pos="국가보훈부차관"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_32"><label for="spk_cnt_chk_32">국가보훈부차관 강윤진 선택</label></div><div class="man"><span><span class="pic"><img src="/assembly/images/view/pic_member_none.jpg" alt="강윤진"></span><span class="txt"><span class="position">국가보훈부차관</span><strong class="name">강윤진</strong></span></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub32-1">&nbsp;예.</span><br/></div></div></div><div id="spk_33" class="item1 speaker spk_mem" data-mem_id="6824" data-name="김용만" data-pos="위원"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_33"><label for="spk_cnt_chk_33">김용만 위원 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/KIMYONGMAN" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/06d58e54e7724b3a81f1a82eff0a40af.png" alt="김용만"></span><span class="txt"><strong class="name">김용만</strong><span class="position">위원</span><span class="area">(경기 하남시을)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub33-1">&nbsp;알겠습니다.</span><br/></div></div></div><div id="spk_34" class="item1 speaker spk_mem" data-mem_id="6678" data-name="박상혁" data-pos="위원"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_34"><label for="spk_cnt_chk_34">박상혁 위원 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/PARKSANGHYUK" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/963e0c49236e4f5a83fb777e6225456b.jpg" alt="박상혁"></span><span class="txt"><strong class="name">박상혁</strong><span class="position">위원</span><span class="area">(경기 김포시을)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub34-1">&nbsp;아마 호국원에 계신 분들이 이장을 하게 되면 우리의 장례 예법상 거기는 썼던 묘기 때문에 다시 쓰지 않는다라는 취지이신 거지요?</span><br/></div></div></div><div id="spk_35" class="item1 speaker spk_mem" data-mem_id="0" data-name="강윤진" data-pos="국가보훈부차관"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_35"><label for="spk_cnt_chk_35">국가보훈부차관 강윤진 선택</label></div><div class="man"><span><span class="pic"><img src="/assembly/images/view/pic_member_none.jpg" alt="강윤진"></span><span class="txt"><span class="position">국가보훈부차관</span><strong class="name">강윤진</strong></span></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub35-1">&nbsp;예, 장기적으로는 그것도 언제 계획을 바꿔야 되겠지만 현재는 예를 들어서 안장이 취소되거나 이런 경우에도 그 묘는 그냥 공실묘로 내버려두고 있습니다.</span><br/></div></div></div><div id="spk_36" class="item1 speaker spk_mem" data-mem_id="6678" data-name="박상혁" data-pos="위원"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_36"><label for="spk_cnt_chk_36">박상혁 위원 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/PARKSANGHYUK" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/963e0c49236e4f5a83fb777e6225456b.jpg" alt="박상혁"></span><span class="txt"><strong class="name">박상혁</strong><span class="position">위원</span><span class="area">(경기 김포시을)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub36-1">&nbsp;아마 우리 예법이 그런 거니까 그런 부분을 잘, 아주 많은 큰 숫자가 아니니까 그러실 수 있을 것 같고 그런 부분은 잘 정비하면 될 것 같고요.</span><br/><span class="spk_sub" id="spk_sub36-2">&nbsp;그다음에 조금 전에 김용만 위원님이 확인하신 것처럼 배우자 같은 경우는 여기에 규정이 없더라도 가능하다 이런 취지로 얘기하셨고.</span><br/></div></div></div><div id="spk_37" class="item1 speaker spk_mem" data-mem_id="0" data-name="강윤진" data-pos="국가보훈부차관"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_37"><label for="spk_cnt_chk_37">국가보훈부차관 강윤진 선택</label></div><div class="man"><span><span class="pic"><img src="/assembly/images/view/pic_member_none.jpg" alt="강윤진"></span><span class="txt"><span class="position">국가보훈부차관</span><strong class="name">강윤진</strong></span></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub37-1">&nbsp;예, 국립묘지법 5조에……</span><br/></div></div></div><div id="spk_38" class="item1 speaker spk_mem" data-mem_id="6678" data-name="박상혁" data-pos="위원"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_38"><label for="spk_cnt_chk_38">박상혁 위원 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/PARKSANGHYUK" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/963e0c49236e4f5a83fb777e6225456b.jpg" alt="박상혁"></span><span class="txt"><strong class="name">박상혁</strong><span class="position">위원</span><span class="area">(경기 김포시을)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub38-1">&nbsp;그다음에 또 하나 쟁점이 이장 비용인데요. 예를 들어서 맨 처음에 이분들이 현충원으로 가게 됐다 할 때 이 비용은 누가 부담하나요?</span><br/></div></div></div><div id="spk_39" class="item1 speaker spk_mem" data-mem_id="0" data-name="강윤진" data-pos="국가보훈부차관"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_39"><label for="spk_cnt_chk_39">국가보훈부차관 강윤진 선택</label></div><div class="man"><span><span class="pic"><img src="/assembly/images/view/pic_member_none.jpg" alt="강윤진"></span><span class="txt"><span class="position">국가보훈부차관</span><strong class="name">강윤진</strong></span></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub39-1">&nbsp;그것은 비용이 유족 부담과 국가 비용으로 나뉘는데 화장이나 운구 비용은 유족이 내는데 국가유공자의 경우에는 화장비가 면제로 돼 있습니다. 그래서 운구비 한 7만 원 정도는 본인이 내시고 유골함이나 명패는 한 7만 원에서 10만 원인데 이것은 국가가 부담하고 있습니다.</span><br/><span class="spk_sub" id="spk_sub39-2">&nbsp;그래서 이렇게 바뀐 경우에도 기존에 계신 분들, 국립묘지에 계셨다가 이전하는 분이나 외부의 개인 묘지에 계셨다가 들어오시는 분과 형평성에 맞게 똑같이 하려고 합니다.</span><br/></div></div></div><div id="spk_40" class="item1 speaker spk_mem" data-mem_id="6678" data-name="박상혁" data-pos="위원"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_40"><label for="spk_cnt_chk_40">박상혁 위원 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/PARKSANGHYUK" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/963e0c49236e4f5a83fb777e6225456b.jpg" alt="박상혁"></span><span class="txt"><strong class="name">박상혁</strong><span class="position">위원</span><span class="area">(경기 김포시을)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub40-1">&nbsp;예를 들어서 개인에 있다가 오시는 분들은 누가 부담하는데요?</span><br/></div></div></div><div id="spk_41" class="item1 speaker spk_mem" data-mem_id="0" data-name="강윤진" data-pos="국가보훈부차관"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_41"><label for="spk_cnt_chk_41">국가보훈부차관 강윤진 선택</label></div><div class="man"><span><span class="pic"><img src="/assembly/images/view/pic_member_none.jpg" alt="강윤진"></span><span class="txt"><span class="position">국가보훈부차관</span><strong class="name">강윤진</strong></span></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub41-1">&nbsp;그것도 똑같습니다. 법에 운구비는 유족이 부담하도록 돼 있습니다, 나머지 국가 비용은 국가가 부담하고.</span><br/></div></div></div><div id="spk_42" class="item1 speaker spk_mem" data-mem_id="6678" data-name="박상혁" data-pos="위원"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_42"><label for="spk_cnt_chk_42">박상혁 위원 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/PARKSANGHYUK" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/963e0c49236e4f5a83fb777e6225456b.jpg" alt="박상혁"></span><span class="txt"><strong class="name">박상혁</strong><span class="position">위원</span><span class="area">(경기 김포시을)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub42-1">&nbsp;그렇게 지금……</span><br/></div></div></div><div id="spk_43" class="item1 speaker spk_mem" data-mem_id="0" data-name="강윤진" data-pos="국가보훈부차관"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_43"><label for="spk_cnt_chk_43">국가보훈부차관 강윤진 선택</label></div><div class="man"><span><span class="pic"><img src="/assembly/images/view/pic_member_none.jpg" alt="강윤진"></span><span class="txt"><span class="position">국가보훈부차관</span><strong class="name">강윤진</strong></span></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub43-1">&nbsp;지금 규정이……</span><br/></div></div></div><div id="spk_44" class="item1 speaker spk_mem" data-mem_id="6678" data-name="박상혁" data-pos="위원"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_44"><label for="spk_cnt_chk_44">박상혁 위원 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/PARKSANGHYUK" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/963e0c49236e4f5a83fb777e6225456b.jpg" alt="박상혁"></span><span class="txt"><strong class="name">박상혁</strong><span class="position">위원</span><span class="area">(경기 김포시을)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub44-1">&nbsp;현행 규정대로 나눠서 부담하면 된다 이런 취지시고.</span><br/></div></div></div><div id="spk_45" class="item1 speaker spk_mem" data-mem_id="0" data-name="강윤진" data-pos="국가보훈부차관"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_45"><label for="spk_cnt_chk_45">국가보훈부차관 강윤진 선택</label></div><div class="man"><span><span class="pic"><img src="/assembly/images/view/pic_member_none.jpg" alt="강윤진"></span><span class="txt"><span class="position">국가보훈부차관</span><strong class="name">강윤진</strong></span></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub45-1">&nbsp;예.</span><br/></div></div></div><div id="spk_46" class="item1 speaker spk_mem" data-mem_id="6678" data-name="박상혁" data-pos="위원"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_46"><label for="spk_cnt_chk_46">박상혁 위원 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/PARKSANGHYUK" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/963e0c49236e4f5a83fb777e6225456b.jpg" alt="박상혁"></span><span class="txt"><strong class="name">박상혁</strong><span class="position">위원</span><span class="area">(경기 김포시을)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub46-1">&nbsp;그런데 저는 가능하면 이미 계셨고 이장하는 차원에서, 제가 생각하기에는 이게 아마 아주 큰 비용도 아니고 큰 수요도 아니라고 했고, 아까 보면 8명 정도라고 한다면 이것은 국가가 부담하는 게 맞지 않을까 싶은데요.</span><br/></div></div></div><div id="spk_47" class="item1 speaker spk_mem" data-mem_id="0" data-name="강윤진" data-pos="국가보훈부차관"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_47"><label for="spk_cnt_chk_47">국가보훈부차관 강윤진 선택</label></div><div class="man"><span><span class="pic"><img src="/assembly/images/view/pic_member_none.jpg" alt="강윤진"></span><span class="txt"><span class="position">국가보훈부차관</span><strong class="name">강윤진</strong></span></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub47-1">&nbsp;그런데 아무래도 국가유공자분들의 형평성 차원에서 어떤 분들은 또 운구비를 유족이 부담하도록 하는데 이분들만 운구비를 하면 형평성이 안 맞기 때문에 이것뿐만 아니라 모든 운구 비용을 국가가 부담해야 될지는 종합적으로 검토하는 게 맞을 것 같습니다.</span><br/></div></div></div><div id="spk_48" class="item1 speaker spk_mem" data-mem_id="6678" data-name="박상혁" data-pos="위원"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_48"><label for="spk_cnt_chk_48">박상혁 위원 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/PARKSANGHYUK" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/963e0c49236e4f5a83fb777e6225456b.jpg" alt="박상혁"></span><span class="txt"><strong class="name">박상혁</strong><span class="position">위원</span><span class="area">(경기 김포시을)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub48-1">&nbsp;형평성의 문제가 있다?</span><br/></div></div></div><div id="spk_49" class="item1 speaker spk_mem" data-mem_id="0" data-name="강윤진" data-pos="국가보훈부차관"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_49"><label for="spk_cnt_chk_49">국가보훈부차관 강윤진 선택</label></div><div class="man"><span><span class="pic"><img src="/assembly/images/view/pic_member_none.jpg" alt="강윤진"></span><span class="txt"><span class="position">국가보훈부차관</span><strong class="name">강윤진</strong></span></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub49-1">&nbsp;예.</span><br/></div></div></div><div id="spk_50" class="item1 speaker spk_mem" data-mem_id="6678" data-name="박상혁" data-pos="위원"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_50"><label for="spk_cnt_chk_50">박상혁 위원 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/PARKSANGHYUK" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/963e0c49236e4f5a83fb777e6225456b.jpg" alt="박상혁"></span><span class="txt"><strong class="name">박상혁</strong><span class="position">위원</span><span class="area">(경기 김포시을)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub50-1">&nbsp;알겠습니다.</span><br/></div></div></div><div id="spk_51" class="item1 speaker spk_mem" data-mem_id="6715" data-name="서일준" data-pos="소위원장"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_51"><label for="spk_cnt_chk_51">소위원장 서일준 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/SEOILJUN" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/fcbf1b4b1aa24151a28e85b4d190291c.jpg" alt="서일준"></span><span class="txt"><span class="position">소위원장</span><strong class="name">서일준</strong><span class="area">(경남 거제시)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub51-1">&nbsp;박대출 위원님.</span><br/></div></div></div><div id="spk_52" class="item1 speaker spk_mem" data-mem_id="6671" data-name="박대출" data-pos="위원"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_52"><label for="spk_cnt_chk_52">박대출 위원 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/PARKDAECHUL" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/8abadb32da7241088899ad56720b57e1.png" alt="박대출"></span><span class="txt"><strong class="name">박대출</strong><span class="position">위원</span><span class="area">(경남 진주시갑)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub52-1">&nbsp;기존에 안장한, 형평성 문제 때문에 지금 운구비 지원 문제 나왔는데 운구비 지원도 전체를 다 하게 되면 예산이 어느 정도 되고 그런 검토가 좀 됐습니까? 지금 이장 대상자들 말고 매년 안장을 하게 되면 소요될 예산, 운구비에 필요한 예산.</span><br/></div></div></div><div id="spk_53" class="item1 speaker spk_mem" data-mem_id="0" data-name="강윤진" data-pos="국가보훈부차관"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_53"><label for="spk_cnt_chk_53">국가보훈부차관 강윤진 선택</label></div><div class="man"><span><span class="pic"><img src="/assembly/images/view/pic_member_none.jpg" alt="강윤진"></span><span class="txt"><span class="position">국가보훈부차관</span><strong class="name">강윤진</strong></span></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub53-1">&nbsp;운구비가 1인당 7만 원인데 1년에 안장되시는 분이 몇 명인지를 해서 저희가 변동 부분……</span><br/></div></div></div><div id="spk_54" class="item1 speaker spk_mem" data-mem_id="6671" data-name="박대출" data-pos="위원"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_54"><label for="spk_cnt_chk_54">박대출 위원 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/PARKDAECHUL" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/8abadb32da7241088899ad56720b57e1.png" alt="박대출"></span><span class="txt"><strong class="name">박대출</strong><span class="position">위원</span><span class="area">(경남 진주시갑)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub54-1">&nbsp;운구비가 7만 원이라는 기준이 지역에 따라서 다를 것인데 7만 원이라고 하는 게 어떻게 나왔는지 모르겠네요.</span><br/></div></div></div><div id="spk_55" class="item1 speaker spk_mem" data-mem_id="0" data-name="강윤진" data-pos="국가보훈부차관"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_55"><label for="spk_cnt_chk_55">국가보훈부차관 강윤진 선택</label></div><div class="man"><span><span class="pic"><img src="/assembly/images/view/pic_member_none.jpg" alt="강윤진"></span><span class="txt"><span class="position">국가보훈부차관</span><strong class="name">강윤진</strong></span></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub55-1">&nbsp;평균 정도.</span><br/></div></div></div><div id="spk_56" class="item1 speaker spk_mem" data-mem_id="6671" data-name="박대출" data-pos="위원"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_56"><label for="spk_cnt_chk_56">박대출 위원 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/PARKDAECHUL" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/8abadb32da7241088899ad56720b57e1.png" alt="박대출"></span><span class="txt"><strong class="name">박대출</strong><span class="position">위원</span><span class="area">(경남 진주시갑)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub56-1">&nbsp;운구비가 평균 7만 원이라고? 운구비가 평균 7만 원이라는 것도 선뜻 이해가 안 가는데요.</span><br/></div></div></div><div id="spk_57" class="item1 speaker spk_mem" data-mem_id="0" data-name="강윤진" data-pos="국가보훈부차관"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_57"><label for="spk_cnt_chk_57">국가보훈부차관 강윤진 선택</label></div><div class="man"><span><span class="pic"><img src="/assembly/images/view/pic_member_none.jpg" alt="강윤진"></span><span class="txt"><span class="position">국가보훈부차관</span><strong class="name">강윤진</strong></span></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub57-1">&nbsp;여기 예시는 산청호국원에서 서울 올 적에 차량 연료비와 고속도로 이용료 정도를 계산한 겁니다.</span><br/></div></div></div><div id="spk_58" class="item1 speaker spk_mem" data-mem_id="6671" data-name="박대출" data-pos="위원"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_58"><label for="spk_cnt_chk_58">박대출 위원 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/PARKDAECHUL" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/8abadb32da7241088899ad56720b57e1.png" alt="박대출"></span><span class="txt"><strong class="name">박대출</strong><span class="position">위원</span><span class="area">(경남 진주시갑)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub58-1">&nbsp;그것은 운구비가 아니지. 그것을 운구비라고 그러면 안 될 것 같고.</span><br/></div></div></div><div id="spk_59" class="item1 speaker spk_mem" data-mem_id="6715" data-name="서일준" data-pos="소위원장"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_59"><label for="spk_cnt_chk_59">소위원장 서일준 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/SEOILJUN" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/fcbf1b4b1aa24151a28e85b4d190291c.jpg" alt="서일준"></span><span class="txt"><span class="position">소위원장</span><strong class="name">서일준</strong><span class="area">(경남 거제시)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub59-1">&nbsp;운구비는 한 100만 원 정도 하나?</span><br/></div></div></div><div id="spk_60" class="item1 speaker spk_mem" data-mem_id="6671" data-name="박대출" data-pos="위원"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_60"><label for="spk_cnt_chk_60">박대출 위원 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/PARKDAECHUL" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/8abadb32da7241088899ad56720b57e1.png" alt="박대출"></span><span class="txt"><strong class="name">박대출</strong><span class="position">위원</span><span class="area">(경남 진주시갑)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub60-1">&nbsp;우리 차원에서 형평성 문제가 이왕 나왔으니 지금 이 법은 아니더라도 앞으로 우리가 운구비도 지원한다면 지원이 가능한 수준이 되겠느냐, 그렇게 한다면 예산이 얼마나 될 것이냐 이런 것은 별도로 검토를 해 가지고 보고를 해 주세요.</span><br/></div></div></div><div id="spk_61" class="item1 speaker spk_mem" data-mem_id="0" data-name="강윤진" data-pos="국가보훈부차관"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_61"><label for="spk_cnt_chk_61">국가보훈부차관 강윤진 선택</label></div><div class="man"><span><span class="pic"><img src="/assembly/images/view/pic_member_none.jpg" alt="강윤진"></span><span class="txt"><span class="position">국가보훈부차관</span><strong class="name">강윤진</strong></span></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub61-1">&nbsp;예, 검토해서 보고드리겠습니다.</span><br/><span class="spk_sub" id="spk_sub61-2">&nbsp;현재도 16조에 안장 비용은 유족이 부담한다고 돼 있는데 그 부분을 전체적으로……</span><br/></div></div></div><div id="spk_62" class="item1 speaker spk_mem" data-mem_id="6671" data-name="박대출" data-pos="위원"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_62"><label for="spk_cnt_chk_62">박대출 위원 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/PARKDAECHUL" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/8abadb32da7241088899ad56720b57e1.png" alt="박대출"></span><span class="txt"><strong class="name">박대출</strong><span class="position">위원</span><span class="area">(경남 진주시갑)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub62-1">&nbsp;그러니까 그것을 지금 국립묘지에 안장할 때 국가가 지원하는 현재의 비용, 현재의 예산 규모, 앞으로 운구비를 포함한다면 추가될 예산 규모 이런 것을 검토해 가지고, 만일에 하더라도 그냥 막연하게 주먹구구식으로 하지 말고요 1년에 몇 명 정도가 들어가고 뭐 이렇게 하는데 그런 것을 계산을 정확히 해 가지고 검토를 할 필요도……</span><br/></div></div></div><div id="spk_63" class="item1 speaker spk_mem" data-mem_id="0" data-name="강윤진" data-pos="국가보훈부차관"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_63"><label for="spk_cnt_chk_63">국가보훈부차관 강윤진 선택</label></div><div class="man"><span><span class="pic"><img src="/assembly/images/view/pic_member_none.jpg" alt="강윤진"></span><span class="txt"><span class="position">국가보훈부차관</span><strong class="name">강윤진</strong></span></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub63-1">&nbsp;별도 보고를 한번 드리도록 하겠습니다.</span><br/></div></div></div><div id="spk_64" class="item1 speaker spk_mem" data-mem_id="6671" data-name="박대출" data-pos="위원"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_64"><label for="spk_cnt_chk_64">박대출 위원 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/PARKDAECHUL" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/8abadb32da7241088899ad56720b57e1.png" alt="박대출"></span><span class="txt"><strong class="name">박대출</strong><span class="position">위원</span><span class="area">(경남 진주시갑)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub64-1">&nbsp;위원장님, 우리도 검토할 필요가 있는 것 아닌가 생각이 듭니다.</span><br/></div></div></div><div id="spk_65" class="item1 speaker spk_mem" data-mem_id="6678" data-name="박상혁" data-pos="위원"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_65"><label for="spk_cnt_chk_65">박상혁 위원 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/PARKSANGHYUK" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/963e0c49236e4f5a83fb777e6225456b.jpg" alt="박상혁"></span><span class="txt"><strong class="name">박상혁</strong><span class="position">위원</span><span class="area">(경기 김포시을)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub65-1">&nbsp;저도 박대출 위원님 의견에 동의하고요. 그래서 특별히 이견이 없으시면 의결을 하되 그런 부분을 감안해서 우리가 추가적으로, 예산 소요라든지 수요라든지 이런 것을 빨리 해서 보고를 하고 추후 입법을 통해서 또 보완해 나가고 또 예산 부분들이 있으니까, 그래서 이것은 이것대로 의결을 하되 그렇게 해서 진행하면 어떨까 싶습니다.</span><br/></div></div></div><div id="spk_66" class="item1 speaker spk_mem" data-mem_id="6715" data-name="서일준" data-pos="소위원장"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_66"><label for="spk_cnt_chk_66">소위원장 서일준 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/SEOILJUN" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/fcbf1b4b1aa24151a28e85b4d190291c.jpg" alt="서일준"></span><span class="txt"><span class="position">소위원장</span><strong class="name">서일준</strong><span class="area">(경남 거제시)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub66-1">&nbsp;좋습니다.</span><br/><span class="spk_sub" id="spk_sub66-2">&nbsp;참고로 운구비 7만 원은 아닌 것 같아요.</span><br/></div></div></div><div id="spk_67" class="item1 speaker spk_mem" data-mem_id="6678" data-name="박상혁" data-pos="위원"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_67"><label for="spk_cnt_chk_67">박상혁 위원 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/PARKSANGHYUK" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/963e0c49236e4f5a83fb777e6225456b.jpg" alt="박상혁"></span><span class="txt"><strong class="name">박상혁</strong><span class="position">위원</span><span class="area">(경기 김포시을)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub67-1">&nbsp;개념이 조금……</span><br/></div></div></div><div id="spk_68" class="item1 speaker spk_mem" data-mem_id="6715" data-name="서일준" data-pos="소위원장"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_68"><label for="spk_cnt_chk_68">소위원장 서일준 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/SEOILJUN" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/fcbf1b4b1aa24151a28e85b4d190291c.jpg" alt="서일준"></span><span class="txt"><span class="position">소위원장</span><strong class="name">서일준</strong><span class="area">(경남 거제시)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub68-1">&nbsp;장례 차로 해야지, 그냥 승용차 유류비 이런 개념이 아니거든요. 장례 전문 차를 가지고 이용해야 되니까 그런 것을 감안해야 될 것 같고요.</span><br/><span class="spk_sub" id="spk_sub68-2">&nbsp;한민수 위원님.</span><br/></div></div></div><div id="spk_69" class="item1 speaker spk_mem" data-mem_id="6768" data-name="한민수" data-pos="위원"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_69"><label for="spk_cnt_chk_69">한민수 위원 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/HANMINSOO" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/005a3d5dd9ea4299a1d3e4c457395e9a.png" alt="한민수"></span><span class="txt"><strong class="name">한민수</strong><span class="position">위원</span><span class="area">(서울 강북구을)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub69-1">&nbsp;조금 전에 많은 위원님들이 말씀하셨는데 지금 원하시는 분이 1년에 아홉 분이 채 안 되시는 거잖아요. 그렇지요?</span><br/></div></div></div><div id="spk_70" class="item1 speaker spk_mem" data-mem_id="0" data-name="강윤진" data-pos="국가보훈부차관"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_70"><label for="spk_cnt_chk_70">국가보훈부차관 강윤진 선택</label></div><div class="man"><span><span class="pic"><img src="/assembly/images/view/pic_member_none.jpg" alt="강윤진"></span><span class="txt"><span class="position">국가보훈부차관</span><strong class="name">강윤진</strong></span></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub70-1">&nbsp;민원으로 신청 들어오신 분들이 그 정도 됩니다.</span><br/></div></div></div><div id="spk_71" class="item1 speaker spk_mem" data-mem_id="6768" data-name="한민수" data-pos="위원"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_71"><label for="spk_cnt_chk_71">한민수 위원 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/HANMINSOO" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/005a3d5dd9ea4299a1d3e4c457395e9a.png" alt="한민수"></span><span class="txt"><strong class="name">한민수</strong><span class="position">위원</span><span class="area">(서울 강북구을)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub71-1">&nbsp;그러니까요. 그래서 예를 들어서 여기까지는 본인이 원하니까 본인이 부담하고 이후부터는 국가가 해 준다고 했는데 그런 소요나 이런 것을 잘 파악해 보시고. 저는 그게 이거 했다고 해서 막 몰려들거나 그러지는 않을 것 같아요. 그러니까 현재로서는 통과시키더라도 전체를 같이 볼 필요가 있지 않겠나 이런 생각이 듭니다.</span><br/></div></div></div><div id="spk_72" class="item1 speaker spk_mem" data-mem_id="0" data-name="강윤진" data-pos="국가보훈부차관"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_72"><label for="spk_cnt_chk_72">국가보훈부차관 강윤진 선택</label></div><div class="man"><span><span class="pic"><img src="/assembly/images/view/pic_member_none.jpg" alt="강윤진"></span><span class="txt"><span class="position">국가보훈부차관</span><strong class="name">강윤진</strong></span></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub72-1">&nbsp;호국원은 또 여러 지역에 있기 때문에 그 지역에서 꼭 현충원으로 안 가고 거기 계시기를 원하시는 분들도 있어서 실제적으로 본인이 참전유공자여서 영천호국원에 있는데 서울이나 대전으로 가실 분도 있고 그냥 그 호국원에 계시는 분들도 있기 때문에 무공훈장을 새로 찾아서 자격을 얻었다 하더라도 원하시는 분이 있고 원하시지 않는 분도 계십니다.</span><br/></div></div></div><div id="spk_73" class="item1 speaker spk_mem" data-mem_id="6768" data-name="한민수" data-pos="위원"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_73"><label for="spk_cnt_chk_73">한민수 위원 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/HANMINSOO" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/005a3d5dd9ea4299a1d3e4c457395e9a.png" alt="한민수"></span><span class="txt"><strong class="name">한민수</strong><span class="position">위원</span><span class="area">(서울 강북구을)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub73-1">&nbsp;그러니까. 그래도 원하실 때는 그만큼 영예로워서 유족들이 하는 것인데 국가에서 큰 재정적 부담이 아니라면 해 드리는 게 맞지 않겠나 하는 생각에서 말씀드립니다.</span><br/></div></div></div><div id="spk_74" class="item1 speaker spk_mem" data-mem_id="6715" data-name="서일준" data-pos="소위원장"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_74"><label for="spk_cnt_chk_74">소위원장 서일준 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/SEOILJUN" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/fcbf1b4b1aa24151a28e85b4d190291c.jpg" alt="서일준"></span><span class="txt"><span class="position">소위원장</span><strong class="name">서일준</strong><span class="area">(경남 거제시)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub74-1">&nbsp;김용만 위원님.</span><br/></div></div></div><div id="spk_75" class="item1 speaker spk_mem" data-mem_id="6824" data-name="김용만" data-pos="위원"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_75"><label for="spk_cnt_chk_75">김용만 위원 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/KIMYONGMAN" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/06d58e54e7724b3a81f1a82eff0a40af.png" alt="김용만"></span><span class="txt"><strong class="name">김용만</strong><span class="position">위원</span><span class="area">(경기 하남시을)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub75-1">&nbsp;차관님, 답변을 하실 때…… 제가 아까도 말씀드렸지만 지금 전화 오시는, 민원을 넣는 분이 아니고 보훈부가 수요를 파악을 해야지요. 그러니까 지금 민원을 넣어 가지고 옮겨 달라 하는 사람들이 실제 수용을 해야 하는 대상이 아닌 거잖아요.</span><br/></div></div></div><div id="spk_76" class="item1 speaker spk_mem" data-mem_id="0" data-name="강윤진" data-pos="국가보훈부차관"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_76"><label for="spk_cnt_chk_76">국가보훈부차관 강윤진 선택</label></div><div class="man"><span><span class="pic"><img src="/assembly/images/view/pic_member_none.jpg" alt="강윤진"></span><span class="txt"><span class="position">국가보훈부차관</span><strong class="name">강윤진</strong></span></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub76-1">&nbsp;더 많을 수 있습니다.</span><br/></div></div></div><div id="spk_77" class="item1 speaker spk_mem" data-mem_id="6824" data-name="김용만" data-pos="위원"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_77"><label for="spk_cnt_chk_77">김용만 위원 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/KIMYONGMAN" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/06d58e54e7724b3a81f1a82eff0a40af.png" alt="김용만"></span><span class="txt"><strong class="name">김용만</strong><span class="position">위원</span><span class="area">(경기 하남시을)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub77-1">&nbsp;훨씬 많을 수 있단 말이지요. 지금 보훈부가 그게 파악이 안 되어 있는 거잖아요. 그러니까 그것을 파악을 해야 되는 것이고.</span><br/><span class="spk_sub" id="spk_sub77-2">&nbsp;지금 얘기하신 것처럼 상대적인 박탈감이 느껴질 수 있단 말이지요. 지금까지 잔비용이다 하더라도 어떤 사람들은 우리가 내고 어떤 분들은 이제부터 낸다 할 때 당연히 좋지요. 앞으로 얼마 비용이 안 든다면, 국가가 책임져 준다면야 좋은 것인데 그런 명분이나 상대적 박탈감을 느끼지 않게 만들 수 있는 논리도 같이 세워야 된다는 것이지요.</span><br/></div></div></div><div id="spk_78" class="item1 speaker spk_mem" data-mem_id="0" data-name="강윤진" data-pos="국가보훈부차관"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_78"><label for="spk_cnt_chk_78">국가보훈부차관 강윤진 선택</label></div><div class="man"><span><span class="pic"><img src="/assembly/images/view/pic_member_none.jpg" alt="강윤진"></span><span class="txt"><span class="position">국가보훈부차관</span><strong class="name">강윤진</strong></span></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub78-1">&nbsp;예, 맞습니다.</span><br/></div></div></div><div id="spk_79" class="item1 speaker spk_mem" data-mem_id="6715" data-name="서일준" data-pos="소위원장"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_79"><label for="spk_cnt_chk_79">소위원장 서일준 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/SEOILJUN" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/fcbf1b4b1aa24151a28e85b4d190291c.jpg" alt="서일준"></span><span class="txt"><span class="position">소위원장</span><strong class="name">서일준</strong><span class="area">(경남 거제시)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub79-1">&nbsp;다른 의견 없으시지요?</span><br/><span class="spk_sub" id="spk_sub79-2">&nbsp;의결해도 되겠습니까?</span><br/><span class="spk_sub" id="spk_sub79-3">&nbsp;(「예」 하는 위원 있음)</span><br/><span class="spk_sub" id="spk_sub79-4">&nbsp;그러면 의결하도록 하겠습니다.</span><br/><span class="spk_sub" id="spk_sub79-5">&nbsp;의사일정 제1항 국립묘지의 설치 및 운영에 관한 법률 일부개정법률안은 지금까지 심사한 결과를 반영하여 수정한 부분은 수정한 대로, 그 밖의 부분은 원안대로 의결하고자 하는데 이의가 없으십니까?</span><br/><span class="spk_sub" id="spk_sub79-6">&nbsp;(「예」 하는 위원 있음)</span><br/><span class="spk_sub" id="spk_sub79-7">&nbsp;가결되었음을 선포합니다.</span><br/></div></div></div><div class="line_solid">&nbsp;</div><br/><p class="tit_sm angun pl10"><a id="item2" href="https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_9FABDAF66B724B40835153C4290125" onclick="window.open(this.href,'viewer','width=1930,height=950,scrollbars=no'); return false;" title="새창열림" class="tit">2. 제대군인지원에 관한 법률 일부개정법률안(김재섭 의원 대표발의)(의안번호 2222366)</a><a class="btn_move move" data-target="#head_item2" title="해당 안건으로 이동" >상정된 안건</a></p><p class="tit_sm angun pl10"><a id="item3" href="https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_5C338791E86B4A0A90A20835BB74E3" onclick="window.open(this.href,'viewer','width=1930,height=950,scrollbars=no'); return false;" title="새창열림" class="tit">3. 제대군인지원에 관한 법률 일부개정법률안(김용만 의원 대표발의)(의안번호 2222401)</a><a class="btn_move move" data-target="#head_item3" title="해당 안건으로 이동" >상정된 안건</a></p><p class="tit_sm angun pl10"><a id="item4" href="https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_743473515A9B4B46937C8E2D91699A" onclick="window.open(this.href,'viewer','width=1930,height=950,scrollbars=no'); return false;" title="새창열림" class="tit">4. 제대군인지원에 관한 법률 일부개정법률안(박성훈 의원 대표발의)(의안번호 2222907)</a><a class="btn_move move" data-target="#head_item4" title="해당 안건으로 이동" >상정된 안건</a></p><p class="tit_sm angun pl10"><a id="item5" href="https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_CDFCAB5D730E4A6CAFA151C54BB254" onclick="window.open(this.href,'viewer','width=1930,height=950,scrollbars=no'); return false;" title="새창열림" class="tit">5. 제대군인지원에 관한 법률 일부개정법률안(김선교 의원 대표발의)(의안번호 2223126)</a><a class="btn_move move" data-target="#head_item5" title="해당 안건으로 이동" >상정된 안건</a></p><p class="tit_sm angun pl10"><a id="item6" href="https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_1DFE4BA20DDE4DBAB6F95424126F18" onclick="window.open(this.href,'viewer','width=1930,height=950,scrollbars=no'); return false;" title="새창열림" class="tit">6. 제대군인지원에 관한 법률 일부개정법률안(한민수 의원 대표발의)(의안번호 2223593)</a><a class="btn_move move" data-target="#head_item6" title="해당 안건으로 이동" >상정된 안건</a></p><p class="tit_sm taR">(10시17분)</p><br/><div id="spk_81" class="item6 speaker spk_mem" data-mem_id="6715" data-name="서일준" data-pos="소위원장"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_81"><label for="spk_cnt_chk_81">소위원장 서일준 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/SEOILJUN" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/fcbf1b4b1aa24151a28e85b4d190291c.jpg" alt="서일준"></span><span class="txt"><span class="position">소위원장</span><strong class="name">서일준</strong><span class="area">(경남 거제시)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub81-1">&nbsp;다음, 의사일정 제2항부터 제6항까지 이상 5건의 제대군인지원에 관한 법률 일부개정법률안을 일괄하여 상정합니다.</span><br/><span class="spk_sub" id="spk_sub81-2">&nbsp;전문위원님 보고해 주시기 바랍니다.</span><br/></div></div></div><div id="spk_82" class="item6 speaker spk_mem" data-mem_id="0" data-name="류승우" data-pos="전문위원"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_82"><label for="spk_cnt_chk_82">전문위원 류승우 선택</label></div><div class="man"><span><span class="pic"><img src="/assembly/images/view/pic_member_none.jpg" alt="류승우"></span><span class="txt"><span class="position">전문위원</span><strong class="name">류승우</strong></span></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub82-1">&nbsp;제대군인법 소위자료 봐 주시기 바랍니다.</span><br/><span class="spk_sub" id="spk_sub82-2">&nbsp;이번에 심사하실 안건은 5건의 제대군인지원법 개정안입니다.</span><br/><span class="spk_sub" id="spk_sub82-3">&nbsp;주요 내용은 제대군인의 실손의료보험 가입 및 보험료 지원 근거를 신설하고 보험 운영을 위한 개인정보 제공 및 보험사업자 계약·위탁 근거를 신설하는 것입니다.</span><br/><span class="spk_sub" id="spk_sub82-4">&nbsp;4페이지 봐 주시기 바랍니다.</span><br/><span class="spk_sub" id="spk_sub82-5">&nbsp;실손의료보험 도입 필요성 및 제도 설계와 관련해서입니다.</span><br/><span class="spk_sub" id="spk_sub82-6">&nbsp;현행 의료지원은 법령에서 정한 대상 및 질병·상이 등의 요건에 따라 보훈병원 등 법령에서 정한 의료기관에서 국비진료 또는 감면진료를 제공하는 방식이고 개정안에 따른 실손의료보험은 일정 기간 보험에 가입하도록 하고 보험료를 지원함으로써 보험약관에서 정한 질병·상해에 따른 의료비 부담을 완화하는 방식이라는 차이가 있습니다.</span><br/><span class="spk_sub" id="spk_sub82-7">&nbsp;6페이지입니다.</span><br/><span class="spk_sub" id="spk_sub82-8">&nbsp;의료비 지원 수단으로서 실손의료보험 방식의 적정성 여부입니다.</span><br/><span class="spk_sub" id="spk_sub82-9">&nbsp;실손보험 방식의 도입 여부는 기존 의료지원과의 보완관계, 실제 보장범위, 보험료 및 운영 비용, 보험사업자의 참여 가능성 등을 의료비 지원이나 기존 감면진료 확대 등의 방식과 비교하여 판단할 필요가 있다고 보았습니다.</span><br/><span class="spk_sub" id="spk_sub82-10">&nbsp;유사 사례인 2020년 병사 단체 실손보험 도입의 실패 요인을 참고하여 제도 도입 여부를 결정할 필요가 있다고 보았습니다.</span><br/><span class="spk_sub" id="spk_sub82-11">&nbsp;7페이지입니다.</span><br/><span class="spk_sub" id="spk_sub82-12">&nbsp;실손보험 가입 방식 관련입니다.</span><br/><span class="spk_sub" id="spk_sub82-13">&nbsp;단체보험 방식이냐 개인보험 방식이냐로 제도를 설계할 수 있는데 가입대상자의 편의성, 보험료 수준, 보장내용 및 보험사업자의 참여 가능성 등을 고려하여 가입 방식을 결정할 필요가 있다고 보았습니다.</span><br/><span class="spk_sub" id="spk_sub82-14">&nbsp;다음으로 실손보험 지원 근거의 규정 방식과 관련해서 별도 조문 신설 방식과 기존 조문 수정 방식이 있는데 실손보험은 현행 국비진료 및 감면진료와 달리 보험계약을 통해 의료비를 보장하는 방식으로 보험사업자와의 계약 체결, 개인정보 제공 및 중복가입 확인 등 별도의 제도 운영 절차가 필요하다는 점을 고려하여 결정할 필요가 있다고 보았습니다.</span><br/><span class="spk_sub" id="spk_sub82-15">&nbsp;9페이지입니다.</span><br/><span class="spk_sub" id="spk_sub82-16">&nbsp;실손의료보험 지원 대상과 관련하여 현역병 또는 상근예비역에 한정하는 안과 그 외에 의무복무 제대군인까지 확대하는 안이 제안되어 있습니다.</span><br/><span class="spk_sub" id="spk_sub82-17">&nbsp;현역병·상근예비역 외에 같은 의무복무자인 보충역, 대체역, 초급간부 등의 포함 여부를 논의해서 결정해 주시면 될 것 같습니다.</span><br/><span class="spk_sub" id="spk_sub82-18">&nbsp;10페이지입니다.</span><br/><span class="spk_sub" id="spk_sub82-19">&nbsp;실손의료보험 지원 기간과 관련해서 대통령령으로 정하는 기간으로 하는 안과 18개월의 범위에서 하는 안 두 가지 안이 제안되어 있습니다.</span><br/><span class="spk_sub" id="spk_sub82-20">&nbsp;그다음에 실손의료보험 지원 개시일과 관련해서 전역일 다음 날부터 지원하는 안과 특별한 규정이 없는 안이 제안되어 있습니다.</span><br/><span class="spk_sub" id="spk_sub82-21">&nbsp;현재 정부는 전역 후 18개월 동안 실손보험에 가입하는 방안을 검토 중이며 지원 개시일, 보험료 지원 기간 등을 법률에 명시할지 여부를 결정해 주시면 되겠습니다.</span><br/><span class="spk_sub" id="spk_sub82-22">&nbsp;11페이지입니다.</span><br/><span class="spk_sub" id="spk_sub82-23">&nbsp;실손의료보험 지원 내용 및 방식과 관련해서 보험 가입, 보험료 지원 등 필요한 조치로 포괄적으로 규정하고 있는 안이 있고, 보험료 지원에 한정하고 있는 안이 있고, 실손의료보험 가입 및 보험료 지원에 한정하고 있는 안이 각각 제안되어 있습니다. 실손보험료 지원 외에 포괄적으로 다른 지원을 규정할지 여부를 결정해 주시면 되겠습니다.</span><br/><span class="spk_sub" id="spk_sub82-24">&nbsp;12페이지입니다.</span><br/><span class="spk_sub" id="spk_sub82-25">&nbsp;실손보험 제외 대상과 관련해서 형사처벌·징계처분 등 본인의 귀책사유로 전역한 사람으로서 대통령령으로 정하는 사람을 제외하자는 안과 군인사법에 따른 징계를 받는 등 대통령령으로 정하는 사유에 해당하는 사람을 제외하자는 안, 형사처벌 또는 중대한 징계처분 등 본인의 귀책사유로 전역한 사람으로서 대통령령으로 정하는 사람을 제외하자는 안이 제안돼 있습니다.</span><br/><span class="spk_sub" id="spk_sub82-26">&nbsp;현행법 24조, 25조에서 이 법에 따른 다양한 지원의 정지 및 적용 대상으로부터 배제를 규정하고 있으나 징계처분 등 본인의 귀책사유로 전역한 사람을 모두 포괄하기는 어려운 것으로 보입니다. 때문에 별도 지원 제외 대상을 규정할 필요성은 있으나 다른 제대군인 지원 제도와 달리 강화된 지원 제외 기준 적용의 필요성 및 적정성 검토가 필요하다고 보았습니다.</span><br/><span class="spk_sub" id="spk_sub82-27">&nbsp;15페이지입니다.</span><br/><span class="spk_sub" id="spk_sub82-28">&nbsp;실손보험 가입 안내 및 선택권 보장과 관련하여 박성훈 의원안에서만 기존 실손보험 가입자에 대한 사전 안내와 본인 선택권 보장을 별도로 규정하고 있으며 필요한 조항으로 보입니다.</span><br/><span class="spk_sub" id="spk_sub82-29">&nbsp;16페이지입니다.</span><br/><span class="spk_sub" id="spk_sub82-30">&nbsp;개정안 내용에는 없지만 입법 취지의 달성을 위해 신청 및 권리 발생 시기 규정이 필요하다고 보았습니다. 지원받을 권리의 발생 시기와 보장 개시 시기를 일치할 수 있도록 규정한 조항을 수정의견으로 제시했습니다.</span><br/><span class="spk_sub" id="spk_sub82-31">&nbsp;18페이지입니다.</span><br/><span class="spk_sub" id="spk_sub82-32">&nbsp;개인정보 제공 및 보험사업자 계약·위탁 근거 신설 관련입니다.</span><br/><span class="spk_sub" id="spk_sub82-33">&nbsp;개정안은 보험 가입 대상자 확인 및 보험 운영을 위하여 관계기관이 보유한 병역 관계 개인정보를 제공받고 보험사업자와 계약 체결하며 정보를 제공하는 근거를 마련하려는 것이나 개인정보 처리 및 제공 근거 마련 방식에 차이가 있습니다.</span><br/><span class="spk_sub" id="spk_sub82-34">&nbsp;아래 비교표를 참고해 주시기 바랍니다.</span><br/><span class="spk_sub" id="spk_sub82-35">&nbsp;20페이지입니다.</span><br/><span class="spk_sub" id="spk_sub82-36">&nbsp;개인정보 제공 및 위탁 근거 규정 필요성입니다.</span><br/><span class="spk_sub" id="spk_sub82-37">&nbsp;현행법은 자료 제공과 관련하여 제4조제2항, 제7조제2항, 제26조의2에서 관계기관에 자료를 요청할 수 있도록 규정하고 있고 제27조에 일반적인 업무 위탁을 규정하고 있습니다.</span><br/><span class="spk_sub" id="spk_sub82-38">&nbsp;실손보험 지원 대상자의 병역 관계 정보 및 지원 자격 확인에 필요한 자료를 확보하는 것은 기존 규정의 활용 가능성을 먼저 검토한 후 추가로 필요한 정보에 대해 별도의 개인정보 처리 및 자료 제공 요청 근거를 마련하는 방안을 검토할 필요가 있다고 보았습니다.</span><br/><span class="spk_sub" id="spk_sub82-39">&nbsp;21페이지입니다.</span><br/><span class="spk_sub" id="spk_sub82-40">&nbsp;보험사업자와의 계약·위탁과 관련하여 아래 비교표를 보듯이 개정안마다 조금씩 차이가 있습니다.</span><br/><span class="spk_sub" id="spk_sub82-41">&nbsp;보험 가입 방식에 따른 계약 체결 근거의 명문화 필요성 및 현행법 27조를 활용한 업무 위탁의 가능성 등을 고려하여 별도 규정을 마련할 필요가 있는지 논의가 필요하다고 보았습니다.</span><br/><span class="spk_sub" id="spk_sub82-42">&nbsp;22페이지입니다.</span><br/><span class="spk_sub" id="spk_sub82-43">&nbsp;보험사업자 범위와 관련하여 개정안마다 조금씩 차이가 있습니다.</span><br/><span class="spk_sub" id="spk_sub82-44">&nbsp;계약 체결 및 위탁의 대상이 되는 보험사업자의 범위는 논의 후 결정해 주시면 되겠습니다.</span><br/><span class="spk_sub" id="spk_sub82-45">&nbsp;24페이지입니다.</span><br/><span class="spk_sub" id="spk_sub82-46">&nbsp;개정안 내용에는 없지만 보험계약 체결 방식을 단체보험 방식으로 할 경우 필요한 위탁 조항을 수정의견으로 정리하였습니다. 참고해 주시기 바랍니다.</span><br/><span class="spk_sub" id="spk_sub82-47">&nbsp;25페이지입니다.</span><br/><span class="spk_sub" id="spk_sub82-48">&nbsp;관계기관의 자료 요청 시 정보주체의 동의와 관련하여 박성훈 의원안만 정보주체의 동의를 전제로 필요한 최소한의 개인정보 수집·이용을 규정하고 있습니다.</span><br/><span class="spk_sub" id="spk_sub82-49">&nbsp;보험 가입 신청 전 지원 대상자 파악 및 가입 안내의 필요성과 개인정보 보호 등을 고려할 필요가 있다고 보았습니다.</span><br/><span class="spk_sub" id="spk_sub82-50">&nbsp;28페이지입니다.</span><br/><span class="spk_sub" id="spk_sub82-51">&nbsp;보험사업자에 대한 정보 제공과 관련하여 당사자 동의 없이 제공하는 안과 동의 후 제공하는 방안이 제안되어 있는데 보험사업자에 대한 개인정보 제공의 필요성 및 개인정보 보호 등을 고려하여 결정할 필요가 있다고 보았습니다.</span><br/><span class="spk_sub" id="spk_sub82-52">&nbsp;30페이지입니다.</span><br/><span class="spk_sub" id="spk_sub82-53">&nbsp;김용만 의원안은 제20조의5제2항에서 병적 정보 등의 제공 요청 근거를 두면서 제26조의2제1항에도 ‘제20조의5에 따른 보험가입’을 추가하여 금융정보 등, 가족관계등록정보 등 자료 제공 요청을 규정하고 있습니다.</span><br/><span class="spk_sub" id="spk_sub82-54">&nbsp;실손보험료 지원과 관련하여 필요한 자료는 제20조의5제3항에 따라 확보 가능하다는 점을 고려할 필요가 있다고 보았습니다.</span><br/><span class="spk_sub" id="spk_sub82-55">&nbsp;31페이지입니다.</span><br/><span class="spk_sub" id="spk_sub82-56">&nbsp;위임 사항과 관련하여 개정안의 내용과 수정내용을 반영하여 구체적인 위임 사항 정리가 필요하다고 보았습니다.</span><br/><span class="spk_sub" id="spk_sub82-57">&nbsp;32페이지입니다.</span><br/><span class="spk_sub" id="spk_sub82-58">&nbsp;기존 보훈 대상 제대군인에 대한 실손의료보험 지원 여부입니다.</span><br/><span class="spk_sub" id="spk_sub82-59">&nbsp;현행법은 보훈 대상 제대군인에 대해서는 일부 지원을 제외하고 이 법을 적용하지 아니하도록 규정하고 있습니다. 김선교 의원안은 보훈 대상 제대군인도 실손보험 지원 대상에 포함시키려는 것입니다.</span><br/><span class="spk_sub" id="spk_sub82-60">&nbsp;33페이지입니다.</span><br/><span class="spk_sub" id="spk_sub82-61">&nbsp;의료지원의 중복 정도, 지원의 형평성 및 추가 소요 예산 등을 고려해서 결정할 필요가 있다고 보았습니다.</span><br/><span class="spk_sub" id="spk_sub82-62">&nbsp;34페이지입니다.</span><br/><span class="spk_sub" id="spk_sub82-63">&nbsp;시행일과 관련해서 2027년 7월 1일 그다음 공포 후 6개월이 제안되어 있는데 정부의 사업 일정을 고려하여 결정할 필요가 있다고 보았습니다.</span><br/><span class="spk_sub" id="spk_sub82-64">&nbsp;35페이지입니다.</span><br/><span class="spk_sub" id="spk_sub82-65">&nbsp;준비행위과 관련하여 김재섭·김용만·한민수 의원안에서 시행 전에 필요한 준비행위를 규정하고 있는데 필요한 조항으로 보았습니다.</span><br/><span class="spk_sub" id="spk_sub82-66">&nbsp;36페이지입니다.</span><br/><span class="spk_sub" id="spk_sub82-67">&nbsp;적용례와 관련하여 개정안 모두 이 법 시행 이후 전역하는 사람부터 적용하도록 규정하고 있습니다. 다만 시행일 현재 전역 후 18개월이 경과하지 않은 사람도 지원 대상에서 제외된다는 점에서 형평성 문제가 제기될 수 있다고 보았습니다.</span><br/><span class="spk_sub" id="spk_sub82-68">&nbsp;이상 보고를 마치겠습니다.</span><br/></div></div></div><div id="spk_83" class="item6 speaker spk_mem" data-mem_id="6715" data-name="서일준" data-pos="소위원장"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_83"><label for="spk_cnt_chk_83">소위원장 서일준 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/SEOILJUN" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/fcbf1b4b1aa24151a28e85b4d190291c.jpg" alt="서일준"></span><span class="txt"><span class="position">소위원장</span><strong class="name">서일준</strong><span class="area">(경남 거제시)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub83-1">&nbsp;수고하셨습니다.</span><br/><span class="spk_sub" id="spk_sub83-2">&nbsp;정부 측 의견 말씀해 주시기 바랍니다.</span><br/></div></div></div><div id="spk_84" class="item6 speaker spk_mem" data-mem_id="0" data-name="강윤진" data-pos="국가보훈부차관"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_84"><label for="spk_cnt_chk_84">국가보훈부차관 강윤진 선택</label></div><div class="man"><span><span class="pic"><img src="/assembly/images/view/pic_member_none.jpg" alt="강윤진"></span><span class="txt"><span class="position">국가보훈부차관</span><strong class="name">강윤진</strong></span></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub84-1">&nbsp;전문위원님이 의견 주신 것에 거의 다 동의를 하는데 조금 약간 검토가 필요한 것은 맨 처음에 실손보험의 가입 대상을 현역병과 상근예비역까지 하느냐 아니면 법률이 정한 기타 의무 대상자까지로 확대하느냐 여기에 대한 판단이 필요합니다.</span><br/><span class="spk_sub" id="spk_sub84-2">&nbsp;다른 뒤의 내용은 전문위원님이 검토해 주신 것 거의 다 동의를 드리는데, 왜 그러냐 하면 군 복무 내 위험한 환경에서 근무하시는 분들이 병역의무 이행 이후에 실손보험을 통해서 뭔가 사회 복귀를 지원하는 차원에서는 실은 의무가입자들을 모두 하는 것도 검토가 가능하겠지만 현재 저희가 재정 당국과 검토를 할 때는 현역병과 상근예비역을 우선 먼저 하고, 왜냐하면 이분들은 군 복무 자체가 국방부의 밑에 있는 병역의무를 하는 사람들로서 위험성이 조금 더 높은 곳에서 일을 하고 있다는 약간 이런 차이가 좀 있습니다.</span><br/><span class="spk_sub" id="spk_sub84-3">&nbsp;이게 사회복무요원과 상근예비역의 줄이 좀 다른데 역종도 상근예비역 같은 경우에 현역병이고 사회복무역 같은 경우는 보충역으로 되어 있고 그리고 소속이나 지휘·감독도 이쪽은 국방부에서 한다면 사회복무요원 같은 경우는 복무기관 장이 지휘·감독하는 등 내용이 좀 달라서 일단은 이번에 재정 당국과 저희가 75억 범주 내에서 한 17만 8000명 정도를 검토한 것은 원래는 현역과 상근예비역을 먼저 중심으로 검토를 했습니다. 그래서 이 법에서는 일단은 현역과 상근예비역으로 하고 이거를 먼저 시행해 본 이후에 추후에 법을 늘려 나가는 게 어떤가 이렇게 생각하고 있습니다.</span><br/></div></div></div><div id="spk_85" class="item6 speaker spk_mem" data-mem_id="6715" data-name="서일준" data-pos="소위원장"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_85"><label for="spk_cnt_chk_85">소위원장 서일준 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/SEOILJUN" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/fcbf1b4b1aa24151a28e85b4d190291c.jpg" alt="서일준"></span><span class="txt"><span class="position">소위원장</span><strong class="name">서일준</strong><span class="area">(경남 거제시)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub85-1">&nbsp;원활한 회의 진행을 위해 잠시 정회했다가 11시에 속개토록 하겠습니다.</span><br/><span class="spk_sub" id="spk_sub85-2">&nbsp;정회를 선포합니다.</span><br/></div></div></div><p class="tit_sm taR">(10시28분 회의중지)</p><br/><p class="tit_sm taR">(계속개의되지 않았음)</p><br/><div class="line_solid">&nbsp;</div><br/></div><div class="minutes_footer"><div class="list"><p class="tit"><span class="num"></span><strong>◯출석 위원(11인)</strong></p> <div class="con"><ul class="list_nm col8"><li><a class="in_nm" href="https://www.assembly.go.kr/members/22nd/KANGJUNHYEON" target="_blank"><span class="name lts3 ">강준현</span></a></li><li><a class="in_nm" href="https://www.assembly.go.kr/members/22nd/KIMYONGMAN" target="_blank"><span class="name lts3 ">김용만</span></a></li><li><a class="in_nm" href="https://www.assembly.go.kr/members/22nd/PARKDAECHUL" target="_blank"><span class="name lts3 ">박대출</span></a></li><li><a class="in_nm" href="https://www.assembly.go.kr/members/22nd/PARKSANGHYUK" target="_blank"><span class="name lts3 ">박상혁</span></a></li><li><a class="in_nm" href="https://www.assembly.go.kr/members/22nd/PARKSUNGHOON" target="_blank"><span class="name lts3 ">박성훈</span></a></li><li><a class="in_nm" href="https://www.assembly.go.kr/members/22nd/SEOILJUN" target="_blank"><span class="name lts3 ">서일준</span></a></li><li><a class="in_nm" href="https://www.assembly.go.kr/members/22nd/LEEKANGILL" target="_blank"><span class="name lts3 ">이강일</span></a></li><li><a class="in_nm" href="https://www.assembly.go.kr/members/22nd/JEONHYUNHEUI" target="_blank"><span class="name lts3 ">전현희</span></a></li><li><a class="in_nm" href="https://www.assembly.go.kr/members/22nd/CHOIEUNSEOK" target="_blank"><span class="name lts3 ">최은석</span></a></li><li><a class="in_nm" href="https://www.assembly.go.kr/members/22nd/HANMINSOO" target="_blank"><span class="name lts3 ">한민수</span></a></li><li><a class="in_nm" href="https://www.assembly.go.kr/members/22nd/HANCHANGMIN" target="_blank"><span class="name lts3 ">한창민</span></a></li></ul></div></div><div class="list"><p class="tit"><span class="num"></span><strong>◯출석 전문위원</strong></p> <div class="con"><ul class="list_nm col4"><li><a class="in_nm"><span class="pos"><span class="lts4">전문위원</span></span><span class="name lts3"> 류승우</span></a></li></ul></div></div><div class="list"><p class="tit"><span class="num"></span><strong>◯정부 측 및 기타 참석자</strong></p> <div class="con"><ul class="list_nm col4"><p>국가보훈부</p><li><a class="in_nm"><span class="pos"><span class="lts2">차관</span></span><span class="name lts3"> 강윤진</span></a></li><li><a class="in_nm"><span class="pos"><span class="lts6">기획조정실장</span></span><span class="name lts3"> 오경준</span></a></li><li><a class="in_nm"><span class="pos"><span class="lts6">제대군인국장</span></span><span class="name lts3"> 최병호</span></a></li><li><a class="in_nm"><span class="pos"><span class="lts7">보훈예우정책관</span></span><span class="name lts3"> 이제복</span></a></li></ul></div></div></div>
+		
+		
+	
+</div>
+
+				<!-- //minutes [E]-->
+			</div>
+			<!-- //content [E]-->
+		</div>
+		<!-- //container [E]-->
+
+		<!-- pop_layer [S] -->
+		<div class="pop_layer">
+		</div>
+		<!-- //pop_layer [E] -->
+		<div class="scroll_area">
+			<button type="button" class="btn_top">top</button>
+			<div class="progress_area">
+				<p>Scroll : <strong>0</strong>%</p>
+			</div>
+			<button type="button" class="btn_bottom" >down</button>
+		</div>
+		<div class="mask"></div>
+		<!-- 선택 인쇄 [S] -->
+		<div class="btn_spk_wrap">
+			<button type="button" class="btn_spk_down">발언 저장</button>
+			<button type="button" class="btn_spk_print">발언 인쇄</button>
+		</div>
+		<!-- //선택 인쇄 [E] -->
+		<script>
+			const conf = {"council_cd":"NAM","th":22.0,"half":"A","council_nm":"국회회의록","en_nm":"national assembly minutes","addr":"서울특별시 영등포구 의사당대로 1 (여의도동) 07233","tel":"02-6788-2114","inquiry_url":"webmaster@assembly.go.kr","copyright":"Copyright© National Assembly. All rights reserved.","keyword":"국회회의록, assembly, ASSEMBLY, Assembly","description":"국회회의록 홈페이지 입니다."};
+			const reqInfo = {"url":"https://record.assembly.go.kr:443/assembly/viewer/minutes/xml.do","host":"record.assembly.go.kr:443","path":"/assembly/viewer/minutes/xml.do","path_seq":["viewer","minutes","xml.do"],"page_group":"viewer","upper_path":"/assembly/viewer/minutes","cntx_path":"/assembly","parameters":{"schwrd":"","sel_date":"","sdate":"","flag":"all","sel_group":"","limit":"","page":"1","sel_align":"","edate":"","list_style":"","schword":""},"param_str":"schwrd=\u0026sel_date=\u0026sdate=\u0026flag=all\u0026sel_group=\u0026limit=\u0026page=1\u0026sel_align=\u0026edate=\u0026list_style=\u0026schword=","param_enc_str":"schwrd=\u0026sel_date=\u0026sdate=\u0026flag=all\u0026sel_group=\u0026limit=\u0026page=1\u0026sel_align=\u0026edate=\u0026list_style=\u0026schword=","main_page":false,"page_title":"국회회의록","user_agent":{"platform":"Mac OS X","browser":"Chrome","version_str":"131.0.0.0","version":131.0,"is_mobile":false,"is_robot":false}};
+			const reform = "";
+			const userAgent = "";
+			const is_modern_browser = "";
+			const mnts_id = 57881;
+			const class_id = 2;
+			const confer_num = "N054934";
+			const th = 22;
+
+			// 2026-12-18 수정 시작: 8·15·18대 회의록 열기 안내 팝업 추가
+			if (th === 8 || th === 15 || th === 18) {
+			  alert("제" + th + "대 회의록뷰어는 사용자 편의를 위해 제공되는 참고용 서비스입니다. 공식적인 확인이 필요한 경우에는 회의록 원문(한글 또는 PDF)을 확인하시기 바랍니다.");
+			}
+			// 2026-12-18 수정 끝: 8·15·18대 회의록 열기 안내 팝업 추가
+
+			// 2025-04-14 17대는 안내문구 추가
+			
+			
+			
+			
+			    
+				  alert("신속한 정보 제공을 위해 임시로 공개되는 회의록입니다.");
+					
+				document.onmousedown = disableclick;
+				const status = "본회의록은 회의내용의 신속한 정보제공을 위한\r임시회의록으로서 정본회의록이 아니므로 복사하실 수 없습니다.";
+				function disableclick(event) {
+					if (event.button == 2) {
+						alert(status);
+						return false;
+					}
+				}
+			
+		</script>
+		<link rel="stylesheet" href="/assembly/resources/viewer/minutes/viewer.css?1798126554428" />
+		<script src="/assembly/resources/viewer/minutes/common.js?1798126554428"></script>
+		<script src="/assembly/resources/viewer/minutes/top.js?1798126554428"></script>
+		<script src="/assembly/resources/viewer/minutes/left.js?1798126554428"></script>
+		
+		
+		<script src="/assembly/assets/plugins/jquery-print/jQuery.print.js"></script>
+		<script src="/assembly/assets/plugins/mark.js/jquery.mark.min.js"></script>
+		<script src="/assembly/assets/plugins/tiffjs/tiff.min.js"></script>
+		
+	</div>
+	
+
+
+<script>
+    var _vsto = _vsto || {};
+    (function() {
+        var _rt =(("https:" === document.location.protocol) ? "https" : "http") + "://" + document.location.host + "/assembly";
+        _vsto._rt = _rt;
+        var _log = "/visitant/log.do";
+        _vsto._log = _log;
+        var d = document, g = d.createElement("script"), s = d.getElementsByTagName("script")[0]; g.type = "text/javascript";
+        g.defer = true; g.async = true; g.src = _rt + "/assets/plugins/visitantjs/visitant.min.js"; s.parentNode.insertBefore(g, s);
+    })();
+</script>
+</body>
+
+</html>

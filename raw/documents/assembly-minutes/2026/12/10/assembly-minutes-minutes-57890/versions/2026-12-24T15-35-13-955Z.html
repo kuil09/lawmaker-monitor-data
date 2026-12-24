@@ -1,0 +1,770 @@
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>국회회의록 상세보기 팝업창</title>
+<link rel="shortcut icon" href="/assembly/images/view/favicon.ico" />
+<link rel="stylesheet" href="/assembly/css/common.css?20260114" />
+<link rel="stylesheet" href="/assembly/css/view/assembly.css?20260605" />
+
+<script src="/assembly/js/jquery.js"></script>
+<script src="/assembly/js/jquery-ui.min.js"></script>
+<script src="/assembly/js/view/assembly.js?20260428"></script>
+<script src="/assembly/js/kakao.min.js "></script>
+<script src="/assembly/js/assembly/sns.js?20250310"></script>
+</head>
+
+<body>
+<p id="skip-navigation"><a href=#container>본문바로가기</a></p>
+	<script>
+	function loadtiff(filename) {
+		var xhr = new XMLHttpRequest();
+	    xhr.open('GET', filename);
+	    xhr.responseType = 'arraybuffer';
+	    xhr.onload = function (e) {
+	      var buffer = xhr.response;
+	      var tiff = new Tiff({buffer: buffer});
+	      var canvas = tiff.toCanvas();
+	      var width = tiff.width();
+	      var height = tiff.height();
+	      if (canvas) {
+	        /* var $elem = $('<div><div><a href="' + filename + '">' +
+	                      filename +
+	                      ' (width: ' + width + ', height:' + height + ')' +
+	                      '</a></div></div>');
+	        $elem.append(canvas); */
+	        $('div#minutes').append(canvas);
+	      }
+	    };
+	    xhr.send();
+	}
+	</script>
+	<div class="wrapper">
+		<!-- header [S] -->
+		
+
+
+
+
+<div id="header">
+	<!-- top [S] -->
+	<div class="top">
+		<div class="util_wrap">
+			<div class="util">
+				
+				<div class="search">
+					<button type="button" class="btn_search">검색 열기</button>
+					<form id="minutes-form">
+						<fieldset>
+							<legend>검색</legend>
+							<label for="topkeyword" class="v_hidden">검색어를 입력해주세요</label>
+							<input type="text" name="sw" id="topkeyword" placeholder="검색어를 입력해 주세요." title="검색어를 입력해 주세요">
+							<div class="btn_wrap">
+								<button type="submit" class="btn_sch">검색</button>
+								<button type="button" class="btn_prev">이전 검색</button>
+								<button type="button" class="btn_next">다음 검색</button>
+							</div>
+						</fieldset>
+					</form>
+				</div>
+				
+				<ul>
+					<li><button type="button" class="btn_down" title="다운로드">다운로드</button>
+						<div class="list file">
+							<ul>
+								
+								<li><button type="button" class="hwp">한글파일 다운로드</button></li>
+								
+								
+								<li><button type="button" class="pdf">PDF파일 다운로드</button></li>
+								
+							</ul>
+						</div>
+					</li>
+					
+					<li><button type="button" class="btn_print" title="인쇄">인쇄</button>
+						<div class="list">
+							<ul>
+								<li><button type="button" class="btn_print_sel">선택인쇄</button></li>
+								<!-- <li><a href="javascript:void(0);" id="print-minutes" class="btn_print">전체인쇄</a></li> -->
+								<li><a href="/assembly/viewer/minutes/print.do?mnts_id=57890" onclick="window.open(this.href, 'printPage', 'width=1300,height=700,top=100,left=100,scrollbars=yes,resizable=no'); return false;" target="_blank" title="현재페이지를 인쇄합니다.(새창열림)">전체인쇄</a></li>
+							</ul>
+						</div>
+					</li>
+					<li>
+						<button type="button" class="btn_font" title="글자체 보기">글자체</button>
+						<div class="list">
+							<ul>
+								<li><button type="button" class="change-font gl" data-font="gulim">굴림체</button></li>
+								<li><button type="button" class="change-font du" data-font="dotum">돋움체</button></li>
+								<li><button type="button" class="change-font gs" data-font="gungsuh">궁서체</button></li>
+							</ul>
+							<button type="button" class="change-font btn_origin" data-font="default">글자체 초기화</button>
+						</div>
+					</li>
+					<li>
+						<button type="button" class="btn_size" title="글자크기 조절">글자크기</button>
+						<div class="list long">
+							<ul>
+								<li><button type="button" class="change-font-size" data-font-size="10">10pt</button></li>
+								<li><button type="button" class="change-font-size" data-font-size="11">11pt</button></li>
+								<li><button type="button" class="change-font-size" data-font-size="12">12pt</button></li>
+								<li><button type="button" class="change-font-size" data-font-size="13">13pt</button></li>
+								<li><button type="button" class="change-font-size" data-font-size="14">14pt</button></li>
+								<li><button type="button" class="change-font-size" data-font-size="15">15pt</button></li>
+								<li><button type="button" class="change-font-size" data-font-size="16">16pt</button></li>
+								<li><button type="button" class="change-font-size" data-font-size="17">17pt</button></li>
+								<li><button type="button" class="change-font-size" data-font-size="18">18pt</button></li>
+								<li><button type="button" class="change-font-size" data-font-size="19">19pt</button></li>
+								<li><button type="button" class="change-font-size" data-font-size="20">20pt</button></li>
+								<li><button type="button" class="change-font-size" data-font-size="21">21pt</button></li>
+								<li><button type="button" class="change-font-size" data-font-size="22">22pt</button></li>
+								<li><button type="button" class="change-font-size" data-font-size="23">23pt</button></li>
+								<li><button type="button" class="change-font-size" data-font-size="24">24pt</button></li>
+								<!-- 
+								<li><button type="button" class="change-font-size" data-font-size="25">25pt</button></li>
+								<li><button type="button" class="change-font-size" data-font-size="26">26pt</button></li>
+								<li><button type="button" class="change-font-size" data-font-size="27">27pt</button></li>
+								<li><button type="button" class="change-font-size" data-font-size="28">28pt</button></li>
+								<li><button type="button" class="change-font-size" data-font-size="29">29pt</button></li>
+								<li><button type="button" class="change-font-size" data-font-size="30">30pt</button></li>
+								 -->
+							</ul>
+							<button type="button" class="change-font-size btn_origin" data-font-size="default">글자크기 초기화</button>
+						</div>
+					</li>
+					<li>
+						<button type="button" class="btn_between" title="줄간격 조절">줄간격</button>
+						<div class="list long">
+							<ul>
+								<li><button type="button" class="change-line-height" data-line-height="100">100%</button></li>
+								<li><button type="button" class="change-line-height" data-line-height="110">110%</button></li>
+								<li><button type="button" class="change-line-height" data-line-height="120">120%</button></li>
+								<li><button type="button" class="change-line-height" data-line-height="130">130%</button></li>
+								<li><button type="button" class="change-line-height" data-line-height="140">140%</button></li>
+								<li><button type="button" class="change-line-height" data-line-height="150">150%</button></li>
+								<li><button type="button" class="change-line-height" data-line-height="160">160%</button></li>
+								<li><button type="button" class="change-line-height" data-line-height="170">170%</button></li>
+								<li><button type="button" class="change-line-height" data-line-height="180">180%</button></li>
+								<li><button type="button" class="change-line-height" data-line-height="190">190%</button></li>
+								<li><button type="button" class="change-line-height" data-line-height="200">200%</button></li>
+								<li><button type="button" class="change-line-height" data-line-height="210">210%</button></li>
+								<li><button type="button" class="change-line-height" data-line-height="220">220%</button></li>
+								<li><button type="button" class="change-line-height" data-line-height="230">230%</button></li>
+								<li><button type="button" class="change-line-height" data-line-height="240">240%</button></li>
+								<li><button type="button" class="change-line-height" data-line-height="250">250%</button></li>
+								<li><button type="button" class="change-line-height" data-line-height="260">260%</button></li>
+								<li><button type="button" class="change-line-height" data-line-height="270">270%</button></li>
+								<li><button type="button" class="change-line-height" data-line-height="280">280%</button></li>
+								<li><button type="button" class="change-line-height" data-line-height="290">290%</button></li>
+								<li><button type="button" class="change-line-height" data-line-height="300">300%</button></li>
+							</ul>
+							<button type="button" class="change-line-height btn_origin" data-line-height="default">줄간격 초기화</button>
+						</div>
+					</li>
+					
+					<li>						
+						<button type="button" class="btn_share" title="공유 보기">공유</button>
+						<div class="list sns_share">
+							<ul>
+								<li><button type="button" onclick="fn_sendSns('facebook','국회 스마트 회의록');" title="페이스북으로 공유하기(새창열림)" class="fb">페이스북로 공유하기</button></li>
+								<li><button type="button" onclick="fn_sendSns('twitter','국회 스마트 회의록');" title="트위터로 공유하기(새창열림)" class="tw">트위터로 공유하기</button></li>
+								<li><button type="button" onclick="fn_sendSns('naverblog','국회 스마트 회의록');" title="네이버 블로그로 공유하기 새창열림" class="bl">네이버 블로그로 공유하기</button></li>
+								<li><button type="button" onclick="fn_sendSns('kakaotalk','국회 스마트 회의록 ');" title="카카오톡으로 공유하기 새창열림" class="kkot">카카오톡으로 공유하기</button></li>
+								<li><button type="button" class="url" title="URL복사">URL</button></li>
+							</ul>
+						</div>
+					</li>
+				</ul>
+			</div>
+		</div>
+		<div class="logo">
+			<h1>
+				<a href="/assembly/" target="_blank" title="새창열림">
+					<span class="img"><img src="/assembly/images/view/ico_logo.png" alt="국회 마크" /></span>
+					<span class="txt">
+						<strong>국회회의록</strong>
+						<span>NATIONAL ASSEMBLY MINUTES </span>
+					</span>
+				</a>
+			</h1>
+		</div>
+		<button type="button" class="btn_menu">
+			<span class="skip">메뉴 보기</span> 
+			<span class="bar"></span> 
+			<span class="bar"></span> 
+			<span class="bar"></span>
+		</button>
+	</div>
+	<!-- //top [E] -->
+
+	<div class="tit">
+		<h2><strong>제22대국회 제440회 (임시회) 제1차 국방위원회</strong><span class="date">(2026.12.10.)</span></h2>
+	</div>
+	
+</div>
+		<!-- //header [E] -->
+		<!-- snb [S] -->
+		
+
+
+
+<div class="snb"> 
+	<div class="list_wrap"> 
+		
+			<div class="list list1" id="itemList">
+				<button type="button" class="tit btn_in" title="내용 보기">
+				
+				
+				
+				
+				
+				
+				
+				상정된 안건
+				</button>
+				<div class="txt">
+					<div class="list_tit">
+						상정된 안건<!-- 상정된 안건 -->
+						<button type="button" class="btn_fold">내용 접기</button>
+					</div>
+					<div class="con">
+						<ul class="list_angun">
+							
+								<li><a href="#" class="move" data-target="#item1">1. 합동참모의장후보자(김규하) 인사청문요청안</a></li>	
+							
+								<li><a href="#" class="move" data-target="#item2">2. 합동참모의장후보자(김규하) 인사청문회 실시계획서 채택의 건</a></li>	
+							
+								<li><a href="#" class="move" data-target="#item3">3. 인사청문회 자료제출요구의 건</a></li>	
+							
+								<li><a href="#" class="move" data-target="#item4">5. 군인사법 일부개정법률안(이언주 의원 대표발의)(의안번호 2222094)</a></li>	
+							
+								<li><a href="#" class="move" data-target="#item5">6. 군인 재해보상법 일부개정법률안(이언주 의원 대표발의)(의안번호 2222096)</a></li>	
+							
+								<li><a href="#" class="move" data-target="#item6">7. 병역법 일부개정법률안(김태호 의원 대표발의)(의안번호 2222103)</a></li>	
+							
+								<li><a href="#" class="move" data-target="#item7">8. 공직자 등의 병역사항 신고 및 공개에 관한 법률 일부개정법률안(임문영 의원 대표발의)(의안번호 2222123)</a></li>	
+							
+								<li><a href="#" class="move" data-target="#item8">9. 국방반도체 육성 및 지원에 관한 법률 일부개정법률안(박용갑 의원 대표발의)(의안번호 2222247)</a></li>	
+							
+								<li><a href="#" class="move" data-target="#item9">10. 국군포로의 송환 및 대우 등에 관한 법률 일부개정법률안(유용원 의원 대표발의)(의안번호 2222390)</a></li>	
+							
+								<li><a href="#" class="move" data-target="#item10">11. 군인복지기본법 일부개정법률안(박덕흠 의원 대표발의)(의안번호 2222408)</a></li>	
+							
+								<li><a href="#" class="move" data-target="#item11">12. 병역법 일부개정법률안(이달희 의원 대표발의)(의안번호 2222483)</a></li>	
+							
+								<li><a href="#" class="move" data-target="#item12">13. 군인사법 일부개정법률안(이달희 의원 대표발의)(의안번호 2222493)</a></li>	
+							
+								<li><a href="#" class="move" data-target="#item13">14. 군인의 지위 및 복무에 관한 기본법 일부개정법률안(김은혜 의원 대표발의)(의안번호 2222508)</a></li>	
+							
+								<li><a href="#" class="move" data-target="#item14">15. 계엄법 일부개정법률안(김병기 의원 대표발의)(의안번호 2222528)</a></li>	
+							
+								<li><a href="#" class="move" data-target="#item15">16. 국군사관학교 설치 및 운영에 관한 법률안(진성준 의원 대표발의)(의안번호 2223091)</a></li>	
+							
+						</ul>
+					</div>
+				</div>
+			</div>		
+			<div class="list list2">
+				<a href="#pop_angun" class="tit btn_pop" id="btn_item" title="연관된 회의록을 볼 수 있습니다">안건정보</a>
+			</div>
+		
+		
+		
+			<div class="list list4" id="tab_vod">
+				<a href="#pop_vod" class="tit btn_pop" id="btn_vod">영상회의록</a>
+			</div>
+		
+		<div class="list list5" id="speakerList">
+			<button type="button" class="tit btn_in" title="내용 보기">발언자</button>
+			<div class="txt">
+				<div class="list_tit">
+					발언자
+					<button type="button" class="btn_fold">내용 접기</button>
+				</div>
+				<div class="con">
+					<div class="frm_sch_nm">
+						<form id="spk_search_form">
+							<fieldset>
+								<legend>의원검색</legend>
+								<div class="in_nm">
+									<label for="search_spk" class="v_hidden">발언자를 입력하세요</label>
+									<input type="text" id="search_spk" name="in_nm" list="attender" placeholder="발언자를 입력하세요" title="발언자를 입력하세요">
+									<button type="submit" id="search_spk_btn" class="btn_sch">검색</button>
+								</div>
+								<ul class="rd_spk chk_list">
+									<li><input type="radio" name="rd_con" id="rd_spk_strong" checked="checked" value="emp"><label for="rd_spk_strong">발언자 강조</label></li>
+									<li><input type="radio" name="rd_con" id="rd_spk_view" value="only"><label for="rd_spk_view">발언자만 보기</label></li>
+								</ul>
+							</fieldset>
+						</form>
+					</div>
+					<datalist id="attender">
+					
+						
+						
+							
+							
+								
+								
+							
+						
+						
+							
+							    
+								
+								
+								
+								
+								
+									
+										
+										
+											
+										
+									
+								
+								
+								
+							
+							<option value="진성준 위원장 (서울 강서구을)"> 
+							진성준 위원장 (서울 강서구을)
+						</option>
+					
+						
+						
+							
+							
+								
+								
+							
+						
+						
+							
+							    
+								
+								
+								
+								
+								
+									
+										
+										
+											
+										
+									
+								
+								
+								
+							
+							<option value="박선원 위원 (인천 부평구을)"> 
+							박선원 위원 (인천 부평구을)
+						</option>
+					
+						
+						
+							
+							
+								
+								
+							
+						
+						
+							
+							    
+								
+								
+								
+								
+								
+									
+										
+										
+											
+										
+									
+								
+								
+								
+							
+							<option value="송영길 위원 (인천 연수구갑)"> 
+							송영길 위원 (인천 연수구갑)
+						</option>
+					
+						
+						
+							
+							
+								
+								
+							
+						
+						
+							
+							    
+								
+								
+								
+								
+								
+									
+										
+										
+											
+										
+									
+								
+								
+								
+							
+							<option value="김병주 위원 (경기 남양주시을)"> 
+							김병주 위원 (경기 남양주시을)
+						</option>
+					
+					
+						<option value="공춘택 수석전문위원">공춘택 수석전문위원</option>
+					
+						<option value="문성환 전문위원">문성환 전문위원</option>
+					
+					</datalist>
+					<ul class="list_member">
+					  
+		              
+						<li>
+							<button type="button" class="tit_s" title="내용 닫기">의원(4명)</button>
+							<ul class="list_name" tabindex="0">
+								
+									<li>
+										<input class="speakerMem" type="checkbox" id="spk_mem_all" value="all"> 
+										<label for="spk_mem_all">
+											전체
+										</label>
+									</li>
+								
+								
+									
+									
+										
+										
+											
+											
+										
+									
+									
+									
+									
+										
+										
+										
+										
+										
+											
+												
+												
+													
+												
+											
+										
+										
+										
+									
+									<li>
+										<div class="list">
+											<input class="speakerMem" type="checkbox" id="spk_mem0" data-mem_id="6623" data-name="진성준" data-pos="위원장"> 
+											<label for="spk_mem0">												
+												<span class="name">진성준</span>
+												<span class="position">위원장</span>
+												<span class="area">(서울 강서구을)</span>
+											</label>
+										</div>
+									</li>
+								
+									
+									
+										
+										
+											
+											
+										
+									
+									
+									
+									
+										
+										
+										
+										
+										
+											
+												
+												
+													
+												
+											
+										
+										
+										
+									
+									<li>
+										<div class="list">
+											<input class="speakerMem" type="checkbox" id="spk_mem1" data-mem_id="6815" data-name="박선원" data-pos="위원"> 
+											<label for="spk_mem1">												
+												<span class="name">박선원</span>
+												<span class="position">위원</span>
+												<span class="area">(인천 부평구을)</span>
+											</label>
+										</div>
+									</li>
+								
+									
+									
+										
+										
+											
+											
+										
+									
+									
+									
+									
+										
+										
+										
+										
+										
+											
+												
+												
+													
+												
+											
+										
+										
+										
+									
+									<li>
+										<div class="list">
+											<input class="speakerMem" type="checkbox" id="spk_mem2" data-mem_id="7225" data-name="송영길" data-pos="위원"> 
+											<label for="spk_mem2">												
+												<span class="name">송영길</span>
+												<span class="position">위원</span>
+												<span class="area">(인천 연수구갑)</span>
+											</label>
+										</div>
+									</li>
+								
+									
+									
+										
+										
+											
+											
+										
+									
+									
+									
+									
+										
+										
+										
+										
+										
+											
+												
+												
+													
+												
+											
+										
+										
+										
+									
+									<li>
+										<div class="list">
+											<input class="speakerMem" type="checkbox" id="spk_mem3" data-mem_id="6592" data-name="김병주" data-pos="위원"> 
+											<label for="spk_mem3">												
+												<span class="name">김병주</span>
+												<span class="position">위원</span>
+												<span class="area">(경기 남양주시을)</span>
+											</label>
+										</div>
+									</li>
+												
+							</ul>
+						</li>
+						
+						<li class="fold">
+						  
+						    
+						    
+						      <button type="button" class="tit_s" title="내용 보기">의원 외(2명)</button>
+						    
+						    
+						  
+							<ul class="list_name" tabindex="0">
+								
+								<li>
+									<input class="speakerAtd" type="checkbox" id="spk_attend_all" value="all"> 
+									<label for="spk_attend_all">
+										전체
+									</label>
+								</li>
+								
+								
+									<li>
+										<div class="list etc">
+											<input class="speakerAtd" type="checkbox" id="spk_attend0"  data-mem_id="0" data-name="공춘택" data-pos="수석전문위원"> 
+											<label for="spk_attend0">
+												<span class="name">공춘택</span>
+												<span class="position">수석전문위원</span>
+											</label>
+										</div>
+									</li>
+								
+									<li>
+										<div class="list etc">
+											<input class="speakerAtd" type="checkbox" id="spk_attend1"  data-mem_id="0" data-name="문성환" data-pos="전문위원"> 
+											<label for="spk_attend1">
+												<span class="name">문성환</span>
+												<span class="position">전문위원</span>
+											</label>
+										</div>
+									</li>
+								
+							</ul>
+						</li>
+					</ul>
+					<a href="#pop_speak" id="btn_speak" class="btn_pop btn_down_nm">선택 발언자 발언 다운로드</a>
+				</div>
+			</div>
+		</div>
+		<div class="list list6">
+			<a href="?id=57890&type=summary" class="tit">회의정보</a>
+		</div>
+		<div class="list list7">
+			<a href="/assembly/viewer/minutes/term.do"  onclick="window.open(this.href, '_blank', 'width=700, height=700'); return false;" title="새창열림" class="tit">국회용어사전</a>
+		</div>
+	</div>
+</div>
+
+		<!-- // snb [E]-->
+
+		<!-- container [S]-->
+		<div class="container" id="container">
+			
+			<!-- content [S]-->
+			<div class="content">
+				<!-- minutes [S]-->
+				
+
+
+
+<div id="minutes" class="">
+	
+		<div class="bg_tmp"><img src="/assembly/images/view/bg_temp.png" alt="임시회의록"></div>
+	
+	
+		
+			<div class="bg_tmp"><img src="/assembly/images/view/bg_temp.png" alt="임시회의록"></div><div class="minutes_header"><div class="tit_wrap"><p class="turn">제440회 국회<br/>(임시회)</p><div class="tit_in"><div class="tit"><h1>국방위원회회의록</h1></div><p class="tmp">(임시회의록)</p></div><p class="num">제1호</p></div><p class="author">국회사무처</p><div class="place"><ul><li><div class="sbj lts2">일시</div><p class="con">2026년 12월 10일(목)</p></li><li><div class="sbj lts2">장소</div><p class="con">국방위원회회의실</p></li><li><div class="sbj lts4">의사일정</div><ul class="list_num"><li><span class="num">1.</span> 합동참모의장후보자(김규하) 인사청문요청안</li><li><span class="num">2.</span> 합동참모의장후보자(김규하) 인사청문회 실시계획서 채택의 건</li><li><span class="num">3.</span> 인사청문회 자료제출요구의 건</li><li><span class="num">4.</span> 인사청문회 증인·참고인 출석 요구의 건</li><li><span class="num">5.</span> 군인사법 일부개정법률안(이언주 의원 대표발의)(의안번호 2222094)</li><li><span class="num">6.</span> 군인 재해보상법 일부개정법률안(이언주 의원 대표발의)(의안번호 2222096)</li><li><span class="num">7.</span> 병역법 일부개정법률안(김태호 의원 대표발의)(의안번호 2222103)</li><li><span class="num">8.</span> 공직자 등의 병역사항 신고 및 공개에 관한 법률 일부개정법률안(임문영 의원 대표발의)(의안번호 2222123)</li><li><span class="num">9.</span> 국방반도체 육성 및 지원에 관한 법률 일부개정법률안(박용갑 의원 대표발의)(의안번호 2222247)</li><li><span class="num">10.</span> 국군포로의 송환 및 대우 등에 관한 법률 일부개정법률안(유용원 의원 대표발의)(의안번호 2222390)</li><li><span class="num">11.</span> 군인복지기본법 일부개정법률안(박덕흠 의원 대표발의)(의안번호 2222408)</li><li><span class="num">12.</span> 병역법 일부개정법률안(이달희 의원 대표발의)(의안번호 2222483)</li><li><span class="num">13.</span> 군인사법 일부개정법률안(이달희 의원 대표발의)(의안번호 2222493)</li><li><span class="num">14.</span> 군인의 지위 및 복무에 관한 기본법 일부개정법률안(김은혜 의원 대표발의)(의안번호 2222508)</li><li><span class="num">15.</span> 계엄법 일부개정법률안(김병기 의원 대표발의)(의안번호 2222528)</li><li><span class="num">16.</span> 국군사관학교 설치 및 운영에 관한 법률안(진성준 의원 대표발의)(의안번호 2223091)</li></ul></li><li><div class="sbj">상정된 안건</div><ul class="list_num"><li id="head_item1"><a href="#" class="move" data-target="#item1"><span class="num">1.</span> 합동참모의장후보자(김규하) 인사청문요청안</a></li><li id="head_item2"><a href="#" class="move" data-target="#item2"><span class="num">2.</span> 합동참모의장후보자(김규하) 인사청문회 실시계획서 채택의 건</a></li><li id="head_item3"><a href="#" class="move" data-target="#item3"><span class="num">3.</span> 인사청문회 자료제출요구의 건</a></li><li id="head_item4"><a href="#" class="move" data-target="#item4"><span class="num">5.</span> 군인사법 일부개정법률안(이언주 의원 대표발의)(의안번호 2222094)</a></li><li id="head_item5"><a href="#" class="move" data-target="#item5"><span class="num">6.</span> 군인 재해보상법 일부개정법률안(이언주 의원 대표발의)(의안번호 2222096)</a></li><li id="head_item6"><a href="#" class="move" data-target="#item6"><span class="num">7.</span> 병역법 일부개정법률안(김태호 의원 대표발의)(의안번호 2222103)</a></li><li id="head_item7"><a href="#" class="move" data-target="#item7"><span class="num">8.</span> 공직자 등의 병역사항 신고 및 공개에 관한 법률 일부개정법률안(임문영 의원 대표발의)(의안번호 2222123)</a></li><li id="head_item8"><a href="#" class="move" data-target="#item8"><span class="num">9.</span> 국방반도체 육성 및 지원에 관한 법률 일부개정법률안(박용갑 의원 대표발의)(의안번호 2222247)</a></li><li id="head_item9"><a href="#" class="move" data-target="#item9"><span class="num">10.</span> 국군포로의 송환 및 대우 등에 관한 법률 일부개정법률안(유용원 의원 대표발의)(의안번호 2222390)</a></li><li id="head_item10"><a href="#" class="move" data-target="#item10"><span class="num">11.</span> 군인복지기본법 일부개정법률안(박덕흠 의원 대표발의)(의안번호 2222408)</a></li><li id="head_item11"><a href="#" class="move" data-target="#item11"><span class="num">12.</span> 병역법 일부개정법률안(이달희 의원 대표발의)(의안번호 2222483)</a></li><li id="head_item12"><a href="#" class="move" data-target="#item12"><span class="num">13.</span> 군인사법 일부개정법률안(이달희 의원 대표발의)(의안번호 2222493)</a></li><li id="head_item13"><a href="#" class="move" data-target="#item13"><span class="num">14.</span> 군인의 지위 및 복무에 관한 기본법 일부개정법률안(김은혜 의원 대표발의)(의안번호 2222508)</a></li><li id="head_item14"><a href="#" class="move" data-target="#item14"><span class="num">15.</span> 계엄법 일부개정법률안(김병기 의원 대표발의)(의안번호 2222528)</a></li><li id="head_item15"><a href="#" class="move" data-target="#item15"><span class="num">16.</span> 국군사관학교 설치 및 운영에 관한 법률안(진성준 의원 대표발의)(의안번호 2223091)</a></li></ul></ul></div></div><div class="minutes_body"><p class="tit_sm taR">(18시15분 개의)</p><br/><div id="spk_2" class="item0 speaker spk_mem" data-mem_id="6623" data-name="진성준" data-pos="위원장"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_2"><label for="spk_cnt_chk_2">위원장 진성준 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/JINSUNGJOON" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/6b3400f4040e4d6bb354d1f758717055.jpg" alt="진성준"></span><span class="txt"><span class="position">위원장</span><strong class="name">진성준</strong><span class="area">(서울 강서구을)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub2-1">&nbsp;위원님들, 의석을 정돈해 주시기 바랍니다.</span><br/><span class="spk_sub" id="spk_sub2-2">&nbsp;성원이 되었으므로 제440회 국회(임시회) 제1차 국방위원회를 개회하겠습니다.</span><br/><span class="spk_sub" id="spk_sub2-3">&nbsp;보고사항은 배부해 드린 유인물을 참조해 주시기 바랍니다.</span><br/><span class="spk_sub" id="spk_sub2-4"><div class="taR">(보고사항은 끝에 실음)</div></span><span class="spk_sub" id="spk_sub2-5">&nbsp;오늘 회의는 국회방송 유튜브로 생중계되고 있음을 알려 드립니다.</span><br/><span class="spk_sub" id="spk_sub2-6">&nbsp;오늘 오전 국민의힘 소속 국방위원들께서 집단 기자회견을 열고 국방위원회의 의사일정을 전면 거부하겠다 이렇게 밝혔습니다. 납득할 수 없는 사유로 국방위원회를 거부하겠다고 하니까 위원장으로서 매우 유감스럽습니다. 우리 국방위원회는 국가의 안보를 책임지는 상임위원회입니다. 그 어떤 이유로도 위원회 운영을 중단하거나 거부하는 것은 결코 바람직하지 않습니다.</span><br/><span class="spk_sub" id="spk_sub2-7">&nbsp;국민의힘 위원들이 지난 7일 전체회의를 두고 날치기다, 의회 쿠데타다 이렇게 주장했지만 그야말로 억지에 불과합니다. 당시 회의는 국회법이 정한 범위 안에서 국회법 절차대로 안건을 처리한 정상적인 회의입니다. 임종득 국민의힘 간사위원과도 의사일정에 대해 협의했으며 국회법에 따라 발의된 안건과 의사진행발언 그리고 의사일정 변경동의 신청에 대해서 위원들의 의견을 묻고 또 이견이 있어서 표결을 해서 의사일정을 진행했습니다. 정당한 의사진행을 억지 주장으로 매도한 데 대해서 사과할 것을 요구합니다.</span><br/><span class="spk_sub" id="spk_sub2-8">&nbsp;현재 우리 위원회 산하 법률안심사소위원회의 현실을 잠깐 말씀드리겠습니다. 12월 10일 기준―오늘 기준입니다―법률안심사소위원회에는 총 369건의 법률안이 계류되어 있습니다. 이 가운데에는 단 한 차례도 심사되지 않은 법률안이 199건에 이릅니다.</span><br/><span class="spk_sub" id="spk_sub2-9">&nbsp;국방 현안이자 시급한 입법과제도 아직 계류 상태입니다. 국방인공지능법, 국방첨단전력사업법, 핵추진잠수함 특별법, 방위산업 발전 및 지원에 관한 법률, 방위산업기술 보호법 등이 그 대표적인 예입니다. 이 법안들은 여야 의원이 공동으로 발의한 법안으로 쟁점이 없는 법안입니다. 또 공청회 등 국회법이 정한 절차도 다 마친 법안들입니다. 그래서 연내 처리가 절실한 상황입니다.</span><br/><span class="spk_sub" id="spk_sub2-10">&nbsp;그래서 위원장은 임종득 법안심사소위원장에게 소위원회를 열어서 법안을 심사해 줄 것을 누차 요청했습니다. 그러나 소위원회는 열리지 않았습니다.</span><br/><span class="spk_sub" id="spk_sub2-11">&nbsp;우리 국회법은 법안심사소위원회를 매월 3회 이상 개회하도록 규정하고 있습니다. 시급한 입법과제들을 두고 국회법 위반 상태를 법안심사소위원회가 지속하고 있는 것입니다.</span><br/><span class="spk_sub" id="spk_sub2-12">&nbsp;위원장은 야당 위원들의 부당한 정치공세에 굴할 생각이 전혀 없습니다. 다만 국회법이 정한 바와 같이 의사일정 등 위원회 운영과 관련해서 간사 간 협의를 지속하겠습니다. 그리고 야당 위원들의 의견도 경청하는 노력을 계속하겠습니다.</span><br/><span class="spk_sub" id="spk_sub2-13">&nbsp;국방에는 여야가 따로 없습니다. 의사일정 거부를 거두고 위원회로 돌아와 줄 것을 호소합니다. 쟁점은 회의장에서 토론하고 또 이견이 끝내 좁혀지지 않으면 표결로 책임지는 것이 의회민주주의와 우리 헌법의 원칙이라고 생각합니다.</span><br/><span class="spk_sub" id="spk_sub2-14">&nbsp;오늘 회의는 여야 간사 간의 의사일정 합의로 열리는 회의입니다. 오늘 회의에서는 김규하 합동참모의장후보자에 대한 인사청문회 실시계획서 채택 등 인사청문 관련 안건을 처리한 후에 법률안을 상정하고 심사하도록 하겠습니다.</span><br/></div></div></div><div class="line_solid">&nbsp;</div><br/><p class="tit_sm angun pl10"><a id="item1" href="https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_461F77225F4545768670A7A8B21137" onclick="window.open(this.href,'viewer','width=1930,height=950,scrollbars=no'); return false;" title="새창열림" class="tit">1. 합동참모의장후보자(김규하) 인사청문요청안</a><a class="btn_move move" data-target="#head_item1" title="해당 안건으로 이동" >상정된 안건</a></p><p class="tit_sm angun pl10"><a id="item2" class="tit">2. 합동참모의장후보자(김규하) 인사청문회 실시계획서 채택의 건</a><a class="btn_move move" data-target="#head_item2" title="해당 안건으로 이동" >상정된 안건</a></p><p class="tit_sm angun pl10"><a id="item3" class="tit">3. 인사청문회 자료제출요구의 건</a><a class="btn_move move" data-target="#head_item3" title="해당 안건으로 이동" >상정된 안건</a></p><p class="tit_sm taR">(18시19분)</p><br/><div id="spk_4" class="item3 speaker spk_mem" data-mem_id="6623" data-name="진성준" data-pos="위원장"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_4"><label for="spk_cnt_chk_4">위원장 진성준 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/JINSUNGJOON" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/6b3400f4040e4d6bb354d1f758717055.jpg" alt="진성준"></span><span class="txt"><span class="position">위원장</span><strong class="name">진성준</strong><span class="area">(서울 강서구을)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub4-1">&nbsp;그러면 의사일정 제1항부터 제3항까지 합동참모의장후보자(김규하) 인사청문요청안 또 합동참모의장후보자(김규하) 인사청문회 실시계획서 채택의 건, 인사청문회 자료제출요구의 건을 일괄하여 상정합니다.</span><br/><span class="spk_sub" id="spk_sub4-2">&nbsp;먼저 인사청문요청안의 회부 경과와 실시계획서(안)의 주요 내용을 말씀드리겠습니다.</span><br/><span class="spk_sub" id="spk_sub4-3">&nbsp;지난 12월 4일 대통령으로부터 김규하 합동참모의장후보자에 대한 인사청문요청안이 국회에 제출되었습니다. 그리고 12월 7일에 우리 위원회로 회부되었습니다. 이에 간사위원님들과 협의를 거쳐서 마련한 인사청문회 실시계획서(안)을 위원님들께 배부해 드렸습니다.</span><br/><span class="spk_sub" id="spk_sub4-4">&nbsp;계획안의 주요 내용을 말씀드리면 인사청문회는 12월 17일 목요일 오전 10시부터 1일간 실시하기로 하되 만약 불가피한 사정으로 인사청문회 개회 일시를 변경하여야 할 경우에는 위원장과 간사 간 협의로 일시 변경을 위임하도록 했습니다.</span><br/><span class="spk_sub" id="spk_sub4-5">&nbsp;청문회는 인사청문회법 제14조에 따라 공개를 원칙으로 하되 군사·외교 등 국가기밀에 관한 경우 등에는 위원회 의결로 비공개하기로 합니다. 또 인사청문경과보고서는 청문회를 마친 후 채택에 대해서 논의하는 것으로 했습니다.</span><br/><span class="spk_sub" id="spk_sub4-6">&nbsp;참고로 경과보고서(안)은 위원장이 간사위원님들과 협의해서 작성하도록 하겠습니다.</span><br/><span class="spk_sub" id="spk_sub4-7">&nbsp;보다 자세한 내용은 배부해 드린 계획안을 참고해 주시기 바랍니다.</span><br/><span class="spk_sub" id="spk_sub4-8">&nbsp;그러면 인사청문회 계획안에 대해서 의견이 있으시면 말씀해 주십시오.</span><br/><span class="spk_sub" id="spk_sub4-9">&nbsp;(「없습니다」 하는 위원 있음)</span><br/><span class="spk_sub" id="spk_sub4-10">&nbsp;의견이 없으십니까?</span><br/><span class="spk_sub" id="spk_sub4-11">&nbsp;의결하겠습니다.</span><br/><span class="spk_sub" id="spk_sub4-12">&nbsp;합동참모의장후보자(김규하)에 대한 인사청문회를 배부해 드린 계획안 내용과 같이 실시하는 것으로 의결하고자 하는데 이의 있습니까?</span><br/><span class="spk_sub" id="spk_sub4-13">&nbsp;(「없습니다」 하는 위원 있음)</span><br/><span class="spk_sub" id="spk_sub4-14">&nbsp;이의가 없으므로 가결되었음을 선포합니다.</span><br/><span class="spk_sub" id="spk_sub4-15">&nbsp;다음 자료제출요구의 건입니다.</span><br/><span class="spk_sub" id="spk_sub4-16">&nbsp;지금까지 위원님들의 자료제출요구서를 접수한 현황은 배부해 드린 유인물과 같습니다.</span><br/><span class="spk_sub" id="spk_sub4-17">&nbsp;인사청문회와 관련한 자료제출 요구는 인사청문회법 제12조에 따라 위원회의 의결 또는 재적위원 3분의 1 이상의 요구로 할 수 있습니다. 또한 자료제출 요구를 받은 해당 기관은 기한을 따로 정하지 않으면 5일 이내에 자료를 제출하도록 되어 있습니다. 이에 오늘 의결하는 자료제출요구의 건과 관련하여서는 위원님들의 원활한 청문회 준비를 위해서 12월 14일 월요일 오후 2시까지 자료를 제출하도록 해당 기관에 요구하겠습니다.</span><br/><span class="spk_sub" id="spk_sub4-18">&nbsp;그리고 오늘 의결한 자료 이외에 추가로 자료제출을 요구하실 위원님들께서는 위원 3분의 1 이상의 연서로 14일 월요일 오후 4시까지 행정실로 제출해 주신 것에 한해서 해당 기관으로 하여금 16일 수요일 오후 2시까지 답변을 제출할 수 있도록 조치하겠습니다.</span><br/><span class="spk_sub" id="spk_sub4-19">&nbsp;합동참모본부에서는 위원님들의 청문회 준비에 차질이 없도록 자료제출 기한을 지켜 주시기를 바랍니다.</span><br/><span class="spk_sub" id="spk_sub4-20">&nbsp;그러면 말씀드린 바와 같이 자료제출요구의 건을 의결하고자 합니다.</span><br/><span class="spk_sub" id="spk_sub4-21">&nbsp;이의 있습니까?</span><br/><span class="spk_sub" id="spk_sub4-22">&nbsp;(「없습니다」 하는 위원 있음)</span><br/><span class="spk_sub" id="spk_sub4-23">&nbsp;이의가 없으므로 가결되었음을 선포합니다.</span><br/><span class="spk_sub" id="spk_sub4-24">&nbsp;다음은 의사일정 제4항 합동참모의장후보자(김규하) 인사청문회 증인·참고인 출석 요구의 건을 상정할 순서입니다만 위원님들의 증인·참고인에 대한 출석 요구가 없으므로 의사일정 제4항은 상정하지 않도록 하겠습니다. 추후에 간사 간의 협의를 통해서 증인·참고인의 신청 요구가 있으면 그때 별도로 의결하도록 하겠습니다.</span><br/><span class="spk_sub" id="spk_sub4-25">&nbsp;관련 기관과 후보자를 비롯한 청문회 준비단에서는 시간이 촉박하겠지만 위원님들께서 요구하시는 자료가 기한 내에 조속하게 제출될 수 있도록 최선의 노력을 다해 주시기 바랍니다.</span><br/><span class="spk_sub" id="spk_sub4-26">&nbsp;다음은 법률안 상정과 심사를 진행하도록 하겠습니다.</span><br/></div></div></div><div class="line_solid">&nbsp;</div><br/><p class="tit_sm angun pl10"><a id="item4" href="https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_0767D430A54D420BA3EEE8681C91E5" onclick="window.open(this.href,'viewer','width=1930,height=950,scrollbars=no'); return false;" title="새창열림" class="tit">5. 군인사법 일부개정법률안(이언주 의원 대표발의)(의안번호 2222094)</a><a class="btn_move move" data-target="#head_item4" title="해당 안건으로 이동" >상정된 안건</a></p><p class="tit_sm angun pl10"><a id="item5" href="https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_057F921830B144A6A2760F624143CD" onclick="window.open(this.href,'viewer','width=1930,height=950,scrollbars=no'); return false;" title="새창열림" class="tit">6. 군인 재해보상법 일부개정법률안(이언주 의원 대표발의)(의안번호 2222096)</a><a class="btn_move move" data-target="#head_item5" title="해당 안건으로 이동" >상정된 안건</a></p><p class="tit_sm angun pl10"><a id="item6" href="https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_S2N6O0N9N1L4M1K4S3T6R3R2Q3R5P6" onclick="window.open(this.href,'viewer','width=1930,height=950,scrollbars=no'); return false;" title="새창열림" class="tit">7. 병역법 일부개정법률안(김태호 의원 대표발의)(의안번호 2222103)</a><a class="btn_move move" data-target="#head_item6" title="해당 안건으로 이동" >상정된 안건</a></p><p class="tit_sm angun pl10"><a id="item7" href="https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_ECF5A3D64F134A69A839913ECBD113" onclick="window.open(this.href,'viewer','width=1930,height=950,scrollbars=no'); return false;" title="새창열림" class="tit">8. 공직자 등의 병역사항 신고 및 공개에 관한 법률 일부개정법률안(임문영 의원 대표발의)(의안번호 2222123)</a><a class="btn_move move" data-target="#head_item7" title="해당 안건으로 이동" >상정된 안건</a></p><p class="tit_sm angun pl10"><a id="item8" href="https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_F3E38649D16247EEB7D3D8C4AFE528" onclick="window.open(this.href,'viewer','width=1930,height=950,scrollbars=no'); return false;" title="새창열림" class="tit">9. 국방반도체 육성 및 지원에 관한 법률 일부개정법률안(박용갑 의원 대표발의)(의안번호 2222247)</a><a class="btn_move move" data-target="#head_item8" title="해당 안건으로 이동" >상정된 안건</a></p><p class="tit_sm angun pl10"><a id="item9" href="https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_L2L6J0I9J1E5F1D4E0C1D5B9B3K4I0" onclick="window.open(this.href,'viewer','width=1930,height=950,scrollbars=no'); return false;" title="새창열림" class="tit">10. 국군포로의 송환 및 대우 등에 관한 법률 일부개정법률안(유용원 의원 대표발의)(의안번호 2222390)</a><a class="btn_move move" data-target="#head_item9" title="해당 안건으로 이동" >상정된 안건</a></p><p class="tit_sm angun pl10"><a id="item10" href="https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_J2H6I0G8H0G3N1O7M5N0L3M9K2S2T3" onclick="window.open(this.href,'viewer','width=1930,height=950,scrollbars=no'); return false;" title="새창열림" class="tit">11. 군인복지기본법 일부개정법률안(박덕흠 의원 대표발의)(의안번호 2222408)</a><a class="btn_move move" data-target="#head_item10" title="해당 안건으로 이동" >상정된 안건</a></p><p class="tit_sm angun pl10"><a id="item11" href="https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_R2P6Q0X9W0X3V0V9U3V8C5D7B5A1A0" onclick="window.open(this.href,'viewer','width=1930,height=950,scrollbars=no'); return false;" title="새창열림" class="tit">12. 병역법 일부개정법률안(이달희 의원 대표발의)(의안번호 2222483)</a><a class="btn_move move" data-target="#head_item11" title="해당 안건으로 이동" >상정된 안건</a></p><p class="tit_sm angun pl10"><a id="item12" href="https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_S2Z6Y0Y9X0Y3W0S9S3Q9R3Q4Q9O9P3" onclick="window.open(this.href,'viewer','width=1930,height=950,scrollbars=no'); return false;" title="새창열림" class="tit">13. 군인사법 일부개정법률안(이달희 의원 대표발의)(의안번호 2222493)</a><a class="btn_move move" data-target="#head_item12" title="해당 안건으로 이동" >상정된 안건</a></p><p class="tit_sm angun pl10"><a id="item13" href="https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_5BA5ECB2804C41BC8964E2A1F24727" onclick="window.open(this.href,'viewer','width=1930,height=950,scrollbars=no'); return false;" title="새창열림" class="tit">14. 군인의 지위 및 복무에 관한 기본법 일부개정법률안(김은혜 의원 대표발의)(의안번호 2222508)</a><a class="btn_move move" data-target="#head_item13" title="해당 안건으로 이동" >상정된 안건</a></p><p class="tit_sm angun pl10"><a id="item14" href="https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_FACB871E3CA64525A83B9161205C83" onclick="window.open(this.href,'viewer','width=1930,height=950,scrollbars=no'); return false;" title="새창열림" class="tit">15. 계엄법 일부개정법률안(김병기 의원 대표발의)(의안번호 2222528)</a><a class="btn_move move" data-target="#head_item14" title="해당 안건으로 이동" >상정된 안건</a></p><p class="tit_sm angun pl10"><a id="item15" href="https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_E8168BA35F4F4F7D8B6D5DECF13351" onclick="window.open(this.href,'viewer','width=1930,height=950,scrollbars=no'); return false;" title="새창열림" class="tit">16. 국군사관학교 설치 및 운영에 관한 법률안(진성준 의원 대표발의)(의안번호 2223091)</a><a class="btn_move move" data-target="#head_item15" title="해당 안건으로 이동" >상정된 안건</a></p><p class="tit_sm taR">(18시23분)</p><br/><div id="spk_6" class="item15 speaker spk_mem" data-mem_id="6623" data-name="진성준" data-pos="위원장"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_6"><label for="spk_cnt_chk_6">위원장 진성준 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/JINSUNGJOON" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/6b3400f4040e4d6bb354d1f758717055.jpg" alt="진성준"></span><span class="txt"><span class="position">위원장</span><strong class="name">진성준</strong><span class="area">(서울 강서구을)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub6-1">&nbsp;의사일정 제5항부터 제16항까지 12건의 법률안을 일괄하여 상정합니다.</span><br/><span class="spk_sub" id="spk_sub6-2">&nbsp;상정된 법률안에 대해서 제안설명을 들을 순서입니다마는 제안설명은 서면으로 대체하겠습니다.</span><br/><span class="spk_sub" id="spk_sub6-3">&nbsp;법률안의 원문과 제안설명 또 검토보고의 자세한 내용은 위원님들 앞에 있는 자료를 참고해 주시기 바랍니다.</span><br/><span class="spk_sub" id="spk_sub6-4"><div class="taR">(제안설명서는 부록에 실음)</div></span><span class="spk_sub" id="spk_sub6-5">&nbsp;다음은 전문위원의 검토보고 순서입니다.</span><br/><span class="spk_sub" id="spk_sub6-6">&nbsp;먼저 공춘택 수석전문위원 나오셔서 소관 법률안 등에 대해 검토보고해 주시기 바랍니다.</span><br/></div></div></div><div id="spk_7" class="item15 speaker spk_mem" data-mem_id="0" data-name="공춘택" data-pos="수석전문위원"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_7"><label for="spk_cnt_chk_7">수석전문위원 공춘택 선택</label></div><div class="man"><span><span class="pic"><img src="/assembly/images/view/pic_member_none.jpg" alt="공춘택"></span><span class="txt"><span class="position">수석전문위원</span><strong class="name">공춘택</strong></span></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub7-1">&nbsp;수석전문위원입니다.</span><br/><span class="spk_sub" id="spk_sub7-2">&nbsp;오늘 상정된 국방부 소관 법안에 대한 검토사항 중 주요 사항을 중심으로 보고드리겠습니다.</span><br/><span class="spk_sub" id="spk_sub7-3">&nbsp;먼저 이언주 의원이 대표발의한 의사일정 제5항 군인사법 일부개정법률안과 의사일정 제6항 군인 재해보상법 일부개정법률안은 전상자의 정의에 ‘적의 행위’를 포함하고 군사적 특수위험구역 내 폭발성 위험물에 따른 사망이나 상이 시 적의 행위로 추정하는 한편 이에 기인한 상이도 전상으로 보아 장애보상금을 지급하려는 것입니다.</span><br/><span class="spk_sub" id="spk_sub7-4">&nbsp;국가수호를 위한 희생이 증거 확보의 어려움으로 정당하게 평가받지 못하는 문제를 개선하여 군인에 대한 합당한 예우와 보상을 강화한다는 점에서 타당하다고 보았습니다.</span><br/><span class="spk_sub" id="spk_sub7-5">&nbsp;다만 적의 행위 여부를 객관적으로 입증하기 어렵다는 문제는 특수위험구역에서 발생한 폭발성 위험물 사고에만 국한되는 것이 아니라는 점에서 유사한 위험에 노출된 군인 간 형평성 문제가 고려될 필요가 있다고 보았습니다.</span><br/><span class="spk_sub" id="spk_sub7-6">&nbsp;2페이지와 3페이지는 생략하겠습니다.</span><br/><span class="spk_sub" id="spk_sub7-7">&nbsp;다음, 의사일정 제16항 진성준 의원이 대표발의한 국군사관학교 설치 및 운영에 관한 법률안은 현행 사관학교 설치법을 2028년 1월 1일 기준으로 폐지하고 국군사관학교를 국방부 직할기관으로 창설하려는 것입니다.</span><br/><span class="spk_sub" id="spk_sub7-8">&nbsp;동 제정안은 총장임기제 도입과 교육위원회 설치 등을 통하여 사관학교 운영의 전문성과 안정성을 확보하는 한편, 교원 임용체계 개편과 대학원 설치 등을 통하여 교육·연구 역량을 강화하려는 취지에서 발의된 것으로 보입니다.</span><br/><span class="spk_sub" id="spk_sub7-9">&nbsp;제정안과 관련하여서는 미래 안보 및 전장 환경의 변화에 능동적으로 대응하기 위하여 장교 양성교육의 합동성과 첨단과학기술 교육을 강화하고 현행 각 군 중심의 교육체계를 통합하여 보다 효과적인 교육체계를 재구축할 필요가 있다는 의견이 있는 반면에, 각 군의 전문성과 정체성을 유지하는 현행의 각 군 중심의 사관학교 체제에서도 합동교육 확대 등을 통해서 합동성 강화라는 정책목표는 달성 가능하다는 의견도 함께 제시되고 있습니다.</span><br/><span class="spk_sub" id="spk_sub7-10">&nbsp;따라서 제정안에 대해서는 여러 의견이 존재하므로 국회 차원에서 공청회 등을 통하여 추가적으로 의견을 수렴할 필요가 있다고 보이고 실제 법안심사 과정에서 이러한 사항 등을 종합적으로 검토하여 입법방향 등을 논의할 수 있다고 보입니다.</span><br/><span class="spk_sub" id="spk_sub7-11">&nbsp;제정안의 구체적인 내용과 관련해서 보면 교육위원회가 교육과정 운영계획 및 각 군 교육체계의 조정 등 주요사항을 심의하도록 되어 있는데 사관생도들의 수요기관인 각 군의 의견 등이 반영될 필요가 있다고 보았습니다. 따라서 교육위원회 구성이나 교육과정을 정하는 단계에서 각 군의 참여를 보장하는 등의 보완이 필요하다고 보입니다.</span><br/><span class="spk_sub" id="spk_sub7-12">&nbsp;또한 국군사관학교 운영 과정에서 주요 역할을 담당하는 교육위원회나 총장추천위원회 구성 및 총장의 자격 등과 같은 중요사항에 대해서는 법률에 직접 규정하고 세부적인 사항에 대해서 시행령으로 위임하는 방향으로 검토가 필요하다고 보았습니다.</span><br/><span class="spk_sub" id="spk_sub7-13">&nbsp;이상으로 검토보고를 마치겠습니다.</span><br/><span class="spk_sub" id="spk_sub7-14"><div class="taR">(검토보고서는 부록으로 보존함)</div></span></div></div></div><div id="spk_8" class="item15 speaker spk_mem" data-mem_id="6623" data-name="진성준" data-pos="위원장"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_8"><label for="spk_cnt_chk_8">위원장 진성준 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/JINSUNGJOON" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/6b3400f4040e4d6bb354d1f758717055.jpg" alt="진성준"></span><span class="txt"><span class="position">위원장</span><strong class="name">진성준</strong><span class="area">(서울 강서구을)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub8-1">&nbsp;수고하셨습니다.</span><br/><span class="spk_sub" id="spk_sub8-2">&nbsp;이어서 문성환 전문위원 나오셔서 소관 법률안 등에 대해 검토보고해 주시기 바랍니다.</span><br/></div></div></div><div id="spk_9" class="item15 speaker spk_mem" data-mem_id="0" data-name="문성환" data-pos="전문위원"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_9"><label for="spk_cnt_chk_9">전문위원 문성환 선택</label></div><div class="man"><span><span class="pic"><img src="/assembly/images/view/pic_member_none.jpg" alt="문성환"></span><span class="txt"><span class="position">전문위원</span><strong class="name">문성환</strong></span></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub9-1">&nbsp;전문위원입니다.</span><br/><span class="spk_sub" id="spk_sub9-2">&nbsp;오늘 상정된 소관 법률안에 대한 검토 내용을 간략히 보고드리겠습니다.</span><br/><span class="spk_sub" id="spk_sub9-3">&nbsp;의사일정 제9항 박용갑 의원이 대표발의한 국방반도체 육성 및 지원에 관한 법률 일부개정법률안은 방위사업청장이 국방반도체클러스터를 지정할 수 있도록 하고 클러스터 기반시설 조성과 입주기업 지원, 연구인력 고용 지원 및 국방반도체 계획 생산의 근거를 마련하려는 것입니다.</span><br/><span class="spk_sub" id="spk_sub9-4">&nbsp;국방반도체는 다품종 소량 생산으로 수익성이 낮아 민간기업이 독자적으로 투자하기 어려운 반면, 장기간 안정적인 공급이 필요하다는 점에서 개정 취지는 타당한 것으로 보였습니다.</span><br/><span class="spk_sub" id="spk_sub9-5">&nbsp;다만 반도체산업 경쟁력 강화 및 지원에 관한 특별법에 따른 기존 반도체클러스터를 활용할 수 있는지 우선적으로 검토하고 별도로 지정할 필요성이 인정되는 경우에도 관계 부처 간 역할을 명확히 정함으로써 중복 투자를 방지할 필요가 있겠습니다.</span><br/><span class="spk_sub" id="spk_sub9-6">&nbsp;이상으로 검토보고를 마치겠습니다.</span><br/><span class="spk_sub" id="spk_sub9-7">&nbsp;보다 자세한 내용은 배부해 드린 검토보고서를 참조해 주시기 바랍니다.</span><br/><span class="spk_sub" id="spk_sub9-8"><div class="taR">(검토보고서는 부록으로 보존함)</div></span></div></div></div><div id="spk_10" class="item15 speaker spk_mem" data-mem_id="6623" data-name="진성준" data-pos="위원장"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_10"><label for="spk_cnt_chk_10">위원장 진성준 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/JINSUNGJOON" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/6b3400f4040e4d6bb354d1f758717055.jpg" alt="진성준"></span><span class="txt"><span class="position">위원장</span><strong class="name">진성준</strong><span class="area">(서울 강서구을)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub10-1">&nbsp;수고하셨습니다.</span><br/><span class="spk_sub" id="spk_sub10-2">&nbsp;이어서 법률안에 대한 대체토론에 들어가겠습니다.</span><br/><span class="spk_sub" id="spk_sub10-3">&nbsp;토론 시간은 답변 시간을 포함해서 5분으로 하겠습니다.</span><br/><span class="spk_sub" id="spk_sub10-4">&nbsp;토론하실 위원님 거수로 의사를 표시해 주시면 좋겠습니다.</span><br/></div></div></div><div id="spk_11" class="item15 speaker spk_mem" data-mem_id="6815" data-name="박선원" data-pos="위원"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_11"><label for="spk_cnt_chk_11">박선원 위원 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/PARKSUNWON" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/107f88df05484eaeaf4fdcbb158b1221.png" alt="박선원"></span><span class="txt"><strong class="name">박선원</strong><span class="position">위원</span><span class="area">(인천 부평구을)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub11-1">&nbsp;의사진행발언 있습니다.</span><br/></div></div></div><div id="spk_12" class="item15 speaker spk_mem" data-mem_id="6623" data-name="진성준" data-pos="위원장"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_12"><label for="spk_cnt_chk_12">위원장 진성준 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/JINSUNGJOON" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/6b3400f4040e4d6bb354d1f758717055.jpg" alt="진성준"></span><span class="txt"><span class="position">위원장</span><strong class="name">진성준</strong><span class="area">(서울 강서구을)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub12-1">&nbsp;토론은 아니시고요?</span><br/></div></div></div><div id="spk_13" class="item15 speaker spk_mem" data-mem_id="6815" data-name="박선원" data-pos="위원"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_13"><label for="spk_cnt_chk_13">박선원 위원 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/PARKSUNWON" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/107f88df05484eaeaf4fdcbb158b1221.png" alt="박선원"></span><span class="txt"><strong class="name">박선원</strong><span class="position">위원</span><span class="area">(인천 부평구을)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub13-1">&nbsp;예.</span><br/></div></div></div><div id="spk_14" class="item15 speaker spk_mem" data-mem_id="6623" data-name="진성준" data-pos="위원장"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_14"><label for="spk_cnt_chk_14">위원장 진성준 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/JINSUNGJOON" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/6b3400f4040e4d6bb354d1f758717055.jpg" alt="진성준"></span><span class="txt"><span class="position">위원장</span><strong class="name">진성준</strong><span class="area">(서울 강서구을)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub14-1">&nbsp;의사진행발언해 주십시오.</span><br/><span class="spk_sub" id="spk_sub14-2">&nbsp;3분 드리겠습니다.</span><br/></div></div></div><div id="spk_15" class="item15 speaker spk_mem" data-mem_id="6815" data-name="박선원" data-pos="위원"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_15"><label for="spk_cnt_chk_15">박선원 위원 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/PARKSUNWON" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/107f88df05484eaeaf4fdcbb158b1221.png" alt="박선원"></span><span class="txt"><strong class="name">박선원</strong><span class="position">위원</span><span class="area">(인천 부평구을)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub15-1">&nbsp;고맙습니다. 발언할 기회를 주신 위원장님께 감사드립니다.</span><br/><span class="spk_sub" id="spk_sub15-2">&nbsp;위원장님이 방금 말씀하셨다시피 법안심사소위에는 369건의 법률안이 계류되어 있고 한 차례도 심사되지 못한 것이 절반 이상입니다.</span><br/><span class="spk_sub" id="spk_sub15-3">&nbsp;그런데 법안심사소위 운영에 심각한 문제점이 있다는 점을 지적하지 않을 수가 없습니다. 특정 간사와 특정 위원이 원하지 않는 그러한 법률의 경우는 아예 뒤로 제쳐 버린다든지 아니면 법안심사 차례가 됐는데 아예 처음부터 이 법안은 통과시키지 않겠다는 태도로 심의를 운영합니다. 매우 독단적입니다. 논의 시작과 동시에 ‘이 법안은 통과시켜 줄 수 없다’라는 말도 하고 있습니다.</span><br/><span class="spk_sub" id="spk_sub15-4">&nbsp;뿐만 아니라 마치 한 위원의, 한 분의 위원이 거부권, 통제권을 행사하듯이 한 사람이 반대하면 무조건 안 됩니다. 특히 그분이 반대하면 법이 하나도 통과되지 않게 되어 있습니다. 심사소위이기는 하지만 모든 것을 반드시, 만장일치까지는 좋겠는데 한 사람이 반대하면 아예 통과조차 꿈을 못 꿉니다.</span><br/><span class="spk_sub" id="spk_sub15-5">&nbsp;그리고 지금 계엄법이라든지 군조직법이라든지 이런 데서 입장 차이가 있을 수밖에 없는 법안들이 있습니다. 그것은 아예 지금 계속 미뤄지고 언제 다시 토론이 될 수 있을지, 다시 심의할 수 있는 시간을 잡을 계획이라도 있는 것인지 알 수가 없습니다.</span><br/><span class="spk_sub" id="spk_sub15-6">&nbsp;그래서 적어도 이 360건에 대해서 일정표를 잡아서 언제, 언제까지 계류된 법안을 다 심사해서 위원회 전체회의에 올릴 수 있도록 아까 말씀하신 바와 같이 2주에 한 번이든 일정을 잡아서 보고해 줄 것을 법안심사소위 위원장이 위원장께 그리고 우리 전체 위원들께 보고할 수 있도록 반드시 이끌어 주시기를 간곡히 바랍니다.</span><br/><span class="spk_sub" id="spk_sub15-7">&nbsp;이상입니다.</span><br/></div></div></div><div id="spk_16" class="item15 speaker spk_mem" data-mem_id="6623" data-name="진성준" data-pos="위원장"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_16"><label for="spk_cnt_chk_16">위원장 진성준 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/JINSUNGJOON" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/6b3400f4040e4d6bb354d1f758717055.jpg" alt="진성준"></span><span class="txt"><span class="position">위원장</span><strong class="name">진성준</strong><span class="area">(서울 강서구을)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub16-1">&nbsp;저도 아까 말씀드렸던 것처럼 우리 법안심사소위원회의 활동이 매우 부진해서 걱정이 큽니다. 여러 의원들이 국민적인 요구를 받들어서 또 필요를 받들어서 법안을 발의했는데 이것이 제대로 심사되지 않고 또 심사 결과 처리되지 않고 그냥 계류되고 있어서 수백 건이 그냥 임기 만료로 폐기되어 버리는 이런 일들을 목도해 왔기 때문에 제가 위원장으로 있는 동안에는 최대한 이런 일을 막고 어떻게 해서든 심사를 하고 되면 된다, 안 되면 안 된다 분명하게 의사 결정들을 해 가야 되겠다고 생각합니다.</span><br/><span class="spk_sub" id="spk_sub16-2">&nbsp;말씀하신 것처럼 김병주 간사 위원님과 함께 협의해서 임종득 법률안심사소위원장에게 법안심사소위원회를 적극 가동해 줄 것을 요청하도록 하고 또 가급적이면 말씀하신 대로 법률안심사소위원회의 운영 계획을 소상하게 위원회에 보고할 수 있도록 그렇게 노력하겠습니다.</span><br/><span class="spk_sub" id="spk_sub16-3">&nbsp;그리고 정 안 되면 우리 위원님들의 의결을 얻어서 국방위원회 전체회의에서 심사하고 의결하는 방안도 적극 강구하도록 그렇게 하겠습니다.</span><br/></div></div></div><div id="spk_17" class="item15 speaker spk_mem" data-mem_id="7225" data-name="송영길" data-pos="위원"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_17"><label for="spk_cnt_chk_17">송영길 위원 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/SONGYOUNGGIL" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/PAO22428.jpg" alt="송영길"></span><span class="txt"><strong class="name">송영길</strong><span class="position">위원</span><span class="area">(인천 연수구갑)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub17-1">&nbsp;거기에 덧붙여서……</span><br/></div></div></div><div id="spk_18" class="item15 speaker spk_mem" data-mem_id="6623" data-name="진성준" data-pos="위원장"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_18"><label for="spk_cnt_chk_18">위원장 진성준 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/JINSUNGJOON" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/6b3400f4040e4d6bb354d1f758717055.jpg" alt="진성준"></span><span class="txt"><span class="position">위원장</span><strong class="name">진성준</strong><span class="area">(서울 강서구을)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub18-1">&nbsp;송영길 위원님도 의사진행발언이신가요?</span><br/></div></div></div><div id="spk_19" class="item15 speaker spk_mem" data-mem_id="7225" data-name="송영길" data-pos="위원"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_19"><label for="spk_cnt_chk_19">송영길 위원 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/SONGYOUNGGIL" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/PAO22428.jpg" alt="송영길"></span><span class="txt"><strong class="name">송영길</strong><span class="position">위원</span><span class="area">(인천 연수구갑)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub19-1">&nbsp;예.</span><br/></div></div></div><div id="spk_20" class="item15 speaker spk_mem" data-mem_id="6623" data-name="진성준" data-pos="위원장"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_20"><label for="spk_cnt_chk_20">위원장 진성준 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/JINSUNGJOON" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/6b3400f4040e4d6bb354d1f758717055.jpg" alt="진성준"></span><span class="txt"><span class="position">위원장</span><strong class="name">진성준</strong><span class="area">(서울 강서구을)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub20-1">&nbsp;3분 드리겠습니다.</span><br/></div></div></div><div id="spk_21" class="item15 speaker spk_mem" data-mem_id="7225" data-name="송영길" data-pos="위원"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_21"><label for="spk_cnt_chk_21">송영길 위원 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/SONGYOUNGGIL" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/PAO22428.jpg" alt="송영길"></span><span class="txt"><strong class="name">송영길</strong><span class="position">위원</span><span class="area">(인천 연수구갑)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub21-1">&nbsp;제가 의정활동을 하면서 느끼는 게 사실 우리가, 상임위 체제의 입법기관이 소관 상임위 아닌 법은 잘 모르고 본회의장에서 다 통과되는데 그 상임위 전체회의조차도 사실상 형해화되고 법안심사소위원회가 모든 걸 독점해서 하는데……</span><br/><span class="spk_sub" id="spk_sub21-2">&nbsp;제가 재판을 받아 보면 개별 사건의 실체적 진실을 발견하기 위해서도 양쪽 변호사, 민사소송 양측 원고·피고 변호사, 형사소송은 검찰과 변호인들의 치열한 공방과 자료 반박과 탄핵과 이것을 거쳐서 개별 사건을 하나 만드는데 하물며 전 국민이 지켜야 될 법안을 만드는데 이게 너무 부실하고 자의적으로 운영이 되고 있습니다. 진짜 법안심사소위원회의 횡포를 막기 위해서 몇 번 되다가 안 되는 것들은 전체회의에 올려서 긴밀하게 토론을 했으면 좋겠습니다.</span><br/></div></div></div><div id="spk_22" class="item15 speaker spk_mem" data-mem_id="6623" data-name="진성준" data-pos="위원장"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_22"><label for="spk_cnt_chk_22">위원장 진성준 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/JINSUNGJOON" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/6b3400f4040e4d6bb354d1f758717055.jpg" alt="진성준"></span><span class="txt"><span class="position">위원장</span><strong class="name">진성준</strong><span class="area">(서울 강서구을)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub22-1">&nbsp;그 의견을 위원장도 깊이 유념하고 우리 국방위원회가 심도 있는 법안심사를 통해서 국민을 위한 입법 또 국가를 위한 입법이 제대로 이루어질 수 있도록 최선을 다하겠습니다. 위원님들도 많이 협력해 주셨으면 좋겠습니다.</span><br/></div></div></div><div id="spk_23" class="item15 speaker spk_mem" data-mem_id="6592" data-name="김병주" data-pos="위원"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_23"><label for="spk_cnt_chk_23">김병주 위원 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/KIMBYUNGJOO" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/3d7108cf7a784f6ea042610f61c3e916.png" alt="김병주"></span><span class="txt"><strong class="name">김병주</strong><span class="position">위원</span><span class="area">(경기 남양주시을)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub23-1">&nbsp;저도 의사진행발언……</span><br/></div></div></div><div id="spk_24" class="item15 speaker spk_mem" data-mem_id="6623" data-name="진성준" data-pos="위원장"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_24"><label for="spk_cnt_chk_24">위원장 진성준 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/JINSUNGJOON" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/6b3400f4040e4d6bb354d1f758717055.jpg" alt="진성준"></span><span class="txt"><span class="position">위원장</span><strong class="name">진성준</strong><span class="area">(서울 강서구을)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub24-1">&nbsp;김병주 간사님, 의사진행발언이신가요?</span><br/></div></div></div><div id="spk_25" class="item15 speaker spk_mem" data-mem_id="6592" data-name="김병주" data-pos="위원"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_25"><label for="spk_cnt_chk_25">김병주 위원 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/KIMBYUNGJOO" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/3d7108cf7a784f6ea042610f61c3e916.png" alt="김병주"></span><span class="txt"><strong class="name">김병주</strong><span class="position">위원</span><span class="area">(경기 남양주시을)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub25-1">&nbsp;예.</span><br/></div></div></div><div id="spk_26" class="item15 speaker spk_mem" data-mem_id="6623" data-name="진성준" data-pos="위원장"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_26"><label for="spk_cnt_chk_26">위원장 진성준 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/JINSUNGJOON" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/6b3400f4040e4d6bb354d1f758717055.jpg" alt="진성준"></span><span class="txt"><span class="position">위원장</span><strong class="name">진성준</strong><span class="area">(서울 강서구을)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub26-1">&nbsp;3분 드리겠습니다.</span><br/></div></div></div><div id="spk_27" class="item15 speaker spk_mem" data-mem_id="6592" data-name="김병주" data-pos="위원"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_27"><label for="spk_cnt_chk_27">김병주 위원 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/KIMBYUNGJOO" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/3d7108cf7a784f6ea042610f61c3e916.png" alt="김병주"></span><span class="txt"><strong class="name">김병주</strong><span class="position">위원</span><span class="area">(경기 남양주시을)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub27-1">&nbsp;서두에 진성준 위원장님이 언급을 했지만 간사로서 다시 한번 언급을 꼭 해야 될 것 같습니다.</span><br/><span class="spk_sub" id="spk_sub27-2">&nbsp;국민의힘 위원님들께서 오늘 회의장 대신 기자회견장을 찾아서 상임위 파행을 선언한 데 대해서 아주 깊은 유감을 표합니다.</span><br/><span class="spk_sub" id="spk_sub27-3">&nbsp;국민의힘의 주장은 사실과 전혀 다릅니다. 지난 회의 안건들은 모두 국회법에 따른 적법한 절차와 표결을 거쳐서 의결됐습니다. 진성준 위원장께서는 교섭단체 간 협의를 위해 끝까지 노력했고 야당의 일방적인 회의 지연으로 정상적인 심사가 어려워지자 국회법상 권한에 따라 회의를 진행했습니다. 이를 두고 날치기니 의회 쿠데타니라며 위원장 사퇴까지 요구하는 것은 무책임한 정치 공세일 뿐만 아니라 스스로 국회의원으로서의 소임을 망각한 행위라고 저는 보고 있습니다.</span><br/><span class="spk_sub" id="spk_sub27-4">&nbsp;특히 오늘 상정된 국군사관학교 설치 법안은 정예 장교 양성을 위해 더 미룰 수 없는 과제입니다. 안보에는 여야가 없습니다. 국민의힘 위원들은 장외 여론전을 멈추고 즉시 회의장으로 돌아와 법안심사를 함께해 줄 것을 강력히 촉구합니다.</span><br/><span class="spk_sub" id="spk_sub27-5">&nbsp;지금 이 시간에도 장외에서 조희대 탄핵된 것에 대해서 반대하는 여러 가지 집단행동들을 이어 가고 있습니다. 오늘 역사적으로 조희대 대법원장, 사법정의를 위해서 탄핵소추안이 가결되었습니다. 저는 15주 가까이 대법원 앞에서 조희대 사퇴와 탄핵 촉구하는 1인 시위를 이어 갔었습니다. 작년에 엄동설한에도 했고 올해 아주 더운 때도 했는데 드디어 사법정의의 실현이 이루어지는 것 같아서 아주 감개가 무량합니다. 좀 늦었지만 이것은 사법정의를 위해서도 그렇고 사법 쿠데타를 이어 가는 조희대를 탄핵함으로써 실질적으로 우리 내란 청산의 한 단계라고 보고 있습니다. 그런데 국민의힘은 여기에 반대하고 저렇게 하는 것은 스스로 내란정당이라는 걸 자인한다고 봅니다. 내란정당 빨리…… 저런 국민의힘의 행태를 아주 유감스럽게 생각합니다.</span><br/><span class="spk_sub" id="spk_sub27-6">&nbsp;다시 한번 강력히 국민의힘에 촉구합니다. 장외 여론전을 멈추고 즉시 회의장으로 돌아와서 법안심사를 함께해 줄 것을 강력히 촉구합니다.</span><br/><span class="spk_sub" id="spk_sub27-7">&nbsp;이상입니다.</span><br/></div></div></div><div id="spk_28" class="item15 speaker spk_mem" data-mem_id="6623" data-name="진성준" data-pos="위원장"><div class="in_chk"><input type="checkbox" name="spk_cnt" id="spk_cnt_chk_28"><label for="spk_cnt_chk_28">위원장 진성준 선택</label></div><div class="man"><a href="https://www.assembly.go.kr/members/22nd/JINSUNGJOON" target="_blank" title="새창열림"><span class="pic"><img src="https://www.assembly.go.kr/static/portal/img/openassm/new/thumb/6b3400f4040e4d6bb354d1f758717055.jpg" alt="진성준"></span><span class="txt"><span class="position">위원장</span><strong class="name">진성준</strong><span class="area">(서울 강서구을)</span></a></span></div><div class="talk"><div class="txt"><span class="spk_sub" id="spk_sub28-1">&nbsp;수고하셨습니다.</span><br/><span class="spk_sub" id="spk_sub28-2">&nbsp;오늘 상정된 법안에 대해서 대체토론 하실 위원님은 안 계십니까?</span><br/><span class="spk_sub" id="spk_sub28-3">&nbsp;(「예」 하는 위원 있음)</span><br/><span class="spk_sub" id="spk_sub28-4">&nbsp;토론하실 위원님이 안 계시므로 토론을 종결하겠습니다.</span><br/><span class="spk_sub" id="spk_sub28-5">&nbsp;그러면 의사일정 제5항부터 제16항까지 12건의 법률안은 심도 있는 심사를 위해서 법률안심사소위원회에 회부하도록 하겠습니다. 우려가 큽니다마는 소위원장님을 비롯한 소위원회 위원님들께서는 법안심사에 전력을 다해 주시기를 바랍니다.</span><br/><span class="spk_sub" id="spk_sub28-6">&nbsp;위원님 여러분 모두 수고하셨습니다.</span><br/><span class="spk_sub" id="spk_sub28-7">&nbsp;앞서 말씀드린 대로 다음 회의는 12월 17일 목요일 오전 10시에 개회하여 합동참모의장후보자에 대한 인사청문회를 실시하도록 하겠습니다.</span><br/><span class="spk_sub" id="spk_sub28-8">&nbsp;이상으로 오늘 회의를 마치겠습니다.</span><br/><span class="spk_sub" id="spk_sub28-9">&nbsp;산회를 선포합니다.</span><br/></div></div></div><p class="tit_sm taR">(18시37분 산회)</p><br/><div class="line_solid">&nbsp;</div><br/></div><div class="minutes_footer"><div class="list"><p class="tit"><span class="num"></span><strong>◯출석 위원(9인)</strong></p> <div class="con"><ul class="list_nm col8"><li><a class="in_nm" href="https://www.assembly.go.kr/members/22nd/KIMBYUNGJOO" target="_blank"><span class="name lts3 ">김병주</span></a></li><li><a class="in_nm" href="https://www.assembly.go.kr/members/22nd/KIMSUNGHOI" target="_blank"><span class="name lts3 ">김성회</span></a></li><li><a class="in_nm" href="https://www.assembly.go.kr/members/22nd/MINHONGCHUL" target="_blank"><span class="name lts3 ">민홍철</span></a></li><li><a class="in_nm" href="https://www.assembly.go.kr/members/22nd/PARKSUNWON" target="_blank"><span class="name lts3 ">박선원</span></a></li><li><a class="in_nm" href="https://www.assembly.go.kr/members/22nd/SONGYOUNGGIL" target="_blank"><span class="name lts3 ">송영길</span></a></li><li><a class="in_nm" href="https://www.assembly.go.kr/members/22nd/LEEHACKYOUNG" target="_blank"><span class="name lts3 ">이학영</span></a></li><li><a class="in_nm" href="https://www.assembly.go.kr/members/22nd/JINSUNGJOON" target="_blank"><span class="name lts3 ">진성준</span></a></li><li><a class="in_nm" href="https://www.assembly.go.kr/members/22nd/CHEONJUNHO" target="_blank"><span class="name lts3 ">천준호</span></a></li><li><a class="in_nm" href="https://www.assembly.go.kr/members/22nd/HWANGMYEONGSEON" target="_blank"><span class="name lts3 ">황명선</span></a></li></ul></div></div><div class="list"><p class="tit"><span class="num"></span><strong>◯청가 위원(1인)</strong></p> <div class="con"><ul class="list_nm col8"><li><a class="in_nm" href="https://www.assembly.go.kr/members/22nd/KIMBYUNGKEE" target="_blank"><span class="name lts3 ">김병기</span></a></li></ul></div></div><div class="list"><p class="tit"><span class="num"></span><strong>◯출석 전문위원</strong></p> <div class="con"><ul class="list_nm col4"><li><a class="in_nm"><span class="pos"><span class="lts6">수석전문위원</span></span><span class="name lts3"> 공춘택</span></a></li><li><a class="in_nm"><span class="pos"><span class="lts4">전문위원</span></span><span class="name lts3"> 문성환</span></a></li></ul></div></div><div class="list"><p class="tit"><span class="num"></span><strong>◯정부 측 및 기타 참석자</strong></p> <div class="con"><ul class="list_nm col4"><p>국방부</p><li><a class="in_nm"><span class="pos"><span class="lts2">장관</span></span><span class="name lts3"> 강신철</span></a></li><li><a class="in_nm"><span class="pos"><span class="lts3">차관보</span></span><span class="name lts3"> 원종대</span></a></li><li><a class="in_nm"><span class="pos"><span class="lts6">기획조정실장</span></span><span class="name lts3"> 김은성</span></a></li><li><a class="in_nm"><span class="pos"><span class="lts10">국방정책실장직무대리</span></span><span class="name lts3"> 우경석</span></a></li><li><a class="in_nm"><span class="pos"><span class="lts6">인사복지실장</span></span><span class="name lts3"> 김성준</span></a></li><li><a class="in_nm"><span class="pos"><span class="lts9">기획관리관직무대리</span></span><span class="name lts3"> 김종덕</span></a></li><li><a class="in_nm"><span class="pos"><span class="lts5">법무관리관</span></span><span class="name lts3"> 이광표</span></a></li><li><a class="in_nm"><span class="pos"><span class="lts5">인사기획관</span></span><span class="name lts3"> 이인구</span></a></li><li><a class="in_nm"><span class="pos"><span class="lts5">보건복지관</span></span><span class="name lts3"> 성기욱</span></a></li><li><a class="in_nm"><span class="pos"><span class="lts10">국방인공지능기획국장</span></span><span class="name lts3"> 전준범</span></a></li><li><a class="in_nm"><span class="pos"><span class="lts6">군사시설국장</span></span><span class="name lts3"> 김경욱</span></a></li><li><a class="in_nm"><span class="pos"><span class="lts9">군인권개선추진단장</span></span><span class="name lts3"> 김미성</span></a></li><li><a class="in_nm"><span class="pos"><span class="lts12">국군사관학교창설추진단장</span></span><span class="name lts3"> 양성태</span></a></li><li><a class="in_nm"><span class="pos"><span class="lts5">국방보좌관</span></span><span class="name lts3"> 유희승</span></a></li><p>병무청</p><li><a class="in_nm"><span class="pos"><span class="lts2">청장</span></span><span class="name lts3"> 홍소영</span></a></li><li><a class="in_nm"><span class="pos"><span class="lts5">기획조정관</span></span><span class="name lts3"> 김인환</span></a></li><li><a class="in_nm"><span class="pos"><span class="lts6">병역자원국장</span></span><span class="name lts3"> 정재숙</span></a></li><li><a class="in_nm"><span class="pos"><span class="lts6">입영동원국장</span></span><span class="name lts3"> 최정효</span></a></li><li><a class="in_nm"><span class="pos"><span class="lts10">사회복무국장직무대리</span></span><span class="name lts3"> 강정순</span></a></li><p>방위사업청</p><li><a class="in_nm"><span class="pos"><span class="lts6">청장직무대리</span></span><span class="name lts3"> 정기영</span></a></li><li><a class="in_nm"><span class="pos"><span class="lts13">기반전력사업본부장직무대리</span></span><span class="name lts3"> 박정은</span></a></li><li><a class="in_nm"><span class="pos"><span class="lts5">기획조정관</span></span><span class="name lts3"> 조용진</span></a></li><li><a class="in_nm"><span class="pos"><span class="lts10">국방기술개발보호국장</span></span><span class="name lts3"> 윤창문</span></a></li></ul></div></div><div class="list"><p class="tit"><span class="num"></span><strong>【보고사항】<br/>◯의안 회부</strong></p><div class="con"><p class="tit_sm"><strong>방위산업기술 보호법 일부개정법률안</strong></p><div class="pl10"></div></div><div class="con"><p class="tit_sm"></p><div class="pl10">(2026. 11. 20. 최수진 의원 대표발의)(의안번호 2223079)</div></div><div class="con"><p class="tit_sm"><strong>전남광주통합특별시 설치에 따른 지방행정체제 개편 반영을 위한 국방부 소관 10개 법률의 일부개정에 관한 법률안</strong></p><div class="pl10"></div></div><div class="con"><p class="tit_sm"></p><div class="pl10">(2026. 11. 20. 김병주 의원 대표발의)(의안번호 2223095)</div></div><div class="con"><p class="tit_sm"><strong>전남광주통합특별시 설치에 따른 지방행정체제 개편 반영을 위한 병무청 소관 2개 법률의 일부개정에 관한 법률안</strong></p><div class="pl10"></div></div><div class="con"><p class="tit_sm"></p><div class="pl10">(2026. 11. 20. 김병주 의원 대표발의)(의안번호 2223096)</div></div><div class="con"><p class="tit_sm"></p><div class="pl10">이상 3건 11월 23일 회부됨</div></div><div class="con"><p class="tit_sm"><strong>대체역의 편입 및 복무 등에 관한 법률 일부개정법률안</strong></p><div class="pl10"></div></div><div class="con"><p class="tit_sm"></p><div class="pl10">(2026. 11. 24. 유용원 의원 대표발의)(의안번호 2223171)</div></div><div class="con"><p class="tit_sm"></p><div class="pl10">11월 25일 회부됨</div></div><div class="con"><p class="tit_sm"><strong>군인 재해보상법 일부개정법률안</strong></p><div class="pl10"></div></div><div class="con"><p class="tit_sm"></p><div class="pl10">(2026. 11. 25. 천준호 의원 대표발의)(의안번호 2223226)</div></div><div class="con"><p class="tit_sm"></p><div class="pl10">11월 26일 회부됨</div></div><div class="con"><p class="tit_sm"><strong>방위사업법 일부개정법률안</strong></p><div class="pl10"></div></div><div class="con"><p class="tit_sm"></p><div class="pl10">(2026. 11. 27. 김병주 의원 대표발의)(의안번호 2223325)</div></div><div class="con"><p class="tit_sm"></p><div class="pl10">11월 30일 회부됨</div></div><div class="con"><p class="tit_sm"><strong>통합방위법 일부개정법률안</strong></p><div class="pl10"></div></div><div class="con"><p class="tit_sm"></p><div class="pl10">(2026. 12. 1. 이기헌 의원 대표발의)(의안번호 2223431)</div></div><div class="con"><p class="tit_sm"></p><div class="pl10">12월 2일 회부됨</div></div><div class="con"><p class="tit_sm"><strong>병역법 일부개정법률안</strong></p><div class="pl10"></div></div><div class="con"><p class="tit_sm"></p><div class="pl10">(2026. 12. 2. 김병주 의원 대표발의)(의안번호 2223482)</div></div><div class="con"><p class="tit_sm"><strong>병역법 일부개정법률안</strong></p><div class="pl10"></div></div><div class="con"><p class="tit_sm"></p><div class="pl10">(2026. 12. 2. 천준호 의원 대표발의)(의안번호 2223498)</div></div><div class="con"><p class="tit_sm"></p><div class="pl10">이상 2건 12월 3일 회부됨</div></div><div class="con"><p class="tit_sm"><strong>합동참모의장후보자(김규하) 인사청문요청안</strong></p><div class="pl10"></div></div><div class="con"><p class="tit_sm"></p><div class="pl10">(2026. 12. 4. 대통령 제출)</div></div><div class="con"><p class="tit_sm"></p><div class="pl10">12월 7일 회부됨</div></div><p class="tit"><span class="num"></span><strong>◯관련의안 회부</strong></p><div class="con"><p class="tit_sm"><strong>영업비밀보호법안</strong></p><div class="pl10"></div></div><div class="con"><p class="tit_sm"></p><div class="pl10">(2026. 11. 17. 장철민 의원 대표발의)(의안번호 2222904)</div></div><div class="con"><p class="tit_sm"></p><div class="pl10">11월 18일 의견제시기간을 소관위원회의 심사의결일 전일까지로 정하여 회부됨</div></div><div class="con"><p class="tit_sm"><strong>남북교류협력에 관한 법률 일부개정법률안</strong></p><div class="pl10"></div></div><div class="con"><p class="tit_sm"></p><div class="pl10">(2026. 11. 19. 윤건영 의원 대표발의)(의안번호 2223003)</div></div><div class="con"><p class="tit_sm"></p><div class="pl10">11월 20일 의견제시기간을 소관위원회의 심사의결일 전일까지로 정하여 회부됨</div></div><div class="con"><p class="tit_sm"><strong>자살예방 및 생명존중문화 조성을 위한 법률 일부개정법률안</strong></p><div class="pl10"></div></div><div class="con"><p class="tit_sm"></p><div class="pl10">(2026. 11. 20. 백선희 의원 대표발의)(의안번호 2223057)</div></div><div class="con"><p class="tit_sm"></p><div class="pl10">11월 23일 의견제시기간을 소관위원회의 심사의결일 전일까지로 정하여 회부됨</div></div><div class="con"><p class="tit_sm"><strong>국가시험등의 공정성 보호에 관한 법률안</strong></p><div class="pl10"></div></div><div class="con"><p class="tit_sm"></p><div class="pl10">(2026. 11. 17. 안규백 의원 대표발의)(의안번호 2222858)</div></div><div class="con"><p class="tit_sm"></p><div class="pl10">12월 4일 의견제시기간을 소관위원회의 심사의결일 전일까지로 정하여 회부됨</div></div><p class="tit"><span class="num"></span><strong>◯행정입법 제출</strong></p><div class="table_wrap2"><table class="normal"><caption>◯행정입법 제출</caption><colgroup><col width="12.13490364025696%"><col width="16.50321199143469%"><col width="42.71734475374732%"><col width="12.13490364025696%"><col width="16.509635974304068%"></colgroup><thead><tr><th scope="col">구분</th><th scope="col">공포번호</th><th scope="col">행정입법명</th><th scope="col">소관부처</th><th scope="col">제출일</th></tr></thead><tr><td>대통령령<br/></td><td>제36906호<br/></td><td>「국방반도체 육성 및 지원에 관한 법률 시행령」 제정<br/></td><td>국방부<br/></td><td>2026. 12. 3.<br/></td></tr><tr><td>국방부령<br/></td><td>제1241호<br/></td><td>「국방반도체 육성 및 지원에 관한 법률 시행규칙」 제정<br/></td><td>국방부<br/></td><td>2026. 12. 3.<br/></td></tr></table></div><br/><p class="tit"><span class="num"></span><strong>◯보고서 제출</strong></p><div class="con"><p class="tit_sm"><strong>국군포로 관련 법률안에 대한 의견표명 결정문</strong></p><div class="pl10"></div></div><div class="con"><p class="tit_sm"></p><div class="pl10">(2026. 11. 30. 국가인권위원장 제출)</div></div><div class="con"><p class="tit_sm"><strong>헌법소원심판회부 통지문(대체역의 편입 및 복무 등에 관한 법률 제16조 제1항 등)</strong></p><div class="pl10"></div></div><div class="con"><p class="tit_sm"></p><div class="pl10">(2026. 12. 1. 헌법재판소장 제출)</div></div></div></div>
+		
+		
+	
+</div>
+
+				<!-- //minutes [E]-->
+			</div>
+			<!-- //content [E]-->
+		</div>
+		<!-- //container [E]-->
+
+		<!-- pop_layer [S] -->
+		<div class="pop_layer">
+		</div>
+		<!-- //pop_layer [E] -->
+		<div class="scroll_area">
+			<button type="button" class="btn_top">top</button>
+			<div class="progress_area">
+				<p>Scroll : <strong>0</strong>%</p>
+			</div>
+			<button type="button" class="btn_bottom" >down</button>
+		</div>
+		<div class="mask"></div>
+		<!-- 선택 인쇄 [S] -->
+		<div class="btn_spk_wrap">
+			<button type="button" class="btn_spk_down">발언 저장</button>
+			<button type="button" class="btn_spk_print">발언 인쇄</button>
+		</div>
+		<!-- //선택 인쇄 [E] -->
+		<script>
+			const conf = {"council_cd":"NAM","th":22.0,"half":"A","council_nm":"국회회의록","en_nm":"national assembly minutes","addr":"서울특별시 영등포구 의사당대로 1 (여의도동) 07233","tel":"02-6788-2114","inquiry_url":"webmaster@assembly.go.kr","copyright":"Copyright© National Assembly. All rights reserved.","keyword":"국회회의록, assembly, ASSEMBLY, Assembly","description":"국회회의록 홈페이지 입니다."};
+			const reqInfo = {"url":"https://record.assembly.go.kr:443/assembly/viewer/minutes/xml.do","host":"record.assembly.go.kr:443","path":"/assembly/viewer/minutes/xml.do","path_seq":["viewer","minutes","xml.do"],"page_group":"viewer","upper_path":"/assembly/viewer/minutes","cntx_path":"/assembly","parameters":{"schwrd":"","sel_date":"","sdate":"","flag":"all","sel_group":"","limit":"","page":"1","sel_align":"","edate":"","list_style":"","schword":""},"param_str":"schwrd=\u0026sel_date=\u0026sdate=\u0026flag=all\u0026sel_group=\u0026limit=\u0026page=1\u0026sel_align=\u0026edate=\u0026list_style=\u0026schword=","param_enc_str":"schwrd=\u0026sel_date=\u0026sdate=\u0026flag=all\u0026sel_group=\u0026limit=\u0026page=1\u0026sel_align=\u0026edate=\u0026list_style=\u0026schword=","main_page":false,"page_title":"국회회의록","user_agent":{"platform":"Mac OS X","browser":"Chrome","version_str":"131.0.0.0","version":131.0,"is_mobile":false,"is_robot":false}};
+			const reform = "";
+			const userAgent = "";
+			const is_modern_browser = "";
+			const mnts_id = 57890;
+			const class_id = 2;
+			const confer_num = "N054926";
+			const th = 22;
+
+			// 2026-12-18 수정 시작: 8·15·18대 회의록 열기 안내 팝업 추가
+			if (th === 8 || th === 15 || th === 18) {
+			  alert("제" + th + "대 회의록뷰어는 사용자 편의를 위해 제공되는 참고용 서비스입니다. 공식적인 확인이 필요한 경우에는 회의록 원문(한글 또는 PDF)을 확인하시기 바랍니다.");
+			}
+			// 2026-12-18 수정 끝: 8·15·18대 회의록 열기 안내 팝업 추가
+
+			// 2025-04-14 17대는 안내문구 추가
+			
+			
+			
+			
+			    
+				  alert("신속한 정보 제공을 위해 임시로 공개되는 회의록입니다.");
+					
+				document.onmousedown = disableclick;
+				const status = "본회의록은 회의내용의 신속한 정보제공을 위한\r임시회의록으로서 정본회의록이 아니므로 복사하실 수 없습니다.";
+				function disableclick(event) {
+					if (event.button == 2) {
+						alert(status);
+						return false;
+					}
+				}
+			
+		</script>
+		<link rel="stylesheet" href="/assembly/resources/viewer/minutes/viewer.css?1798126543591" />
+		<script src="/assembly/resources/viewer/minutes/common.js?1798126543591"></script>
+		<script src="/assembly/resources/viewer/minutes/top.js?1798126543591"></script>
+		<script src="/assembly/resources/viewer/minutes/left.js?1798126543591"></script>
+		
+		
+		<script src="/assembly/assets/plugins/jquery-print/jQuery.print.js"></script>
+		<script src="/assembly/assets/plugins/mark.js/jquery.mark.min.js"></script>
+		<script src="/assembly/assets/plugins/tiffjs/tiff.min.js"></script>
+		
+	</div>
+	
+
+
+<script>
+    var _vsto = _vsto || {};
+    (function() {
+        var _rt =(("https:" === document.location.protocol) ? "https" : "http") + "://" + document.location.host + "/assembly";
+        _vsto._rt = _rt;
+        var _log = "/visitant/log.do";
+        _vsto._log = _log;
+        var d = document, g = d.createElement("script"), s = d.getElementsByTagName("script")[0]; g.type = "text/javascript";
+        g.defer = true; g.async = true; g.src = _rt + "/assets/plugins/visitantjs/visitant.min.js"; s.parentNode.insertBefore(g, s);
+    })();
+</script>
+</body>
+
+</html>
